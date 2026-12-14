@@ -13,7 +13,7 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Calendario, próximos vencimientos y resumen financiero.
 - Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
 - Tarjeta de presentación de MiSaldo, enlace para compartir y acceso rápido desde Mi espacio. No incluye información financiera.
-- Navegación inferior permanente, tema claro predeterminado y tema oscuro opcional.
+- Barra inferior flotante con acceso directo a Inicio, Movimientos, Cobros, Recordatorios y Dividir cuenta, más un menú con Calendario, Resumen, Objetos en préstamo y Mi espacio. Indicadores de pendientes y colores por sección; tema claro y oscuro.
 - Exportación e importación de respaldos locales en formato JSON.
 - Instalación como aplicación web progresiva (PWA) desde Mi espacio, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
@@ -27,7 +27,7 @@ Abre el sitio directamente en Chrome, Edge o Safari, fuera de navegadores integr
 
 ## Publicación
 
-El archivo `index.html` contiene la aplicación. `manifest.webmanifest`, `sw.js` y los iconos permiten instalarla y abrirla sin conexión. Para alojarla en GitHub Pages, selecciona **Settings → Pages → Deploy from a branch → main → /(root)** y guarda la configuración. Las actualizaciones posteriores de la rama de publicación se desplegarán automáticamente.
+El archivo `index.html` contiene la aplicación. `manifest.webmanifest`, `sw.js` y los iconos permiten instalarla y abrirla sin conexión. La publicación se realiza mediante el flujo **Publicar MiSaldo** de GitHub Actions, configurado para la rama `main` en `.github/workflows/publicar.yml`.
 
 ---
 
