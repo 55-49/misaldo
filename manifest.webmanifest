@@ -36,8 +36,8 @@
       ]
     },
     {
-      "name": "Cosas prestadas",
-      "short_name": "Préstamos",
+      "name": "Objetos en préstamo",
+      "short_name": "Objetos",
       "url": "./#prestamos",
       "icons": [
         {
