@@ -2,7 +2,7 @@
 
 MiSaldo es una aplicación web independiente para organizar pagos, cobros, compromisos y vencimientos personales en pesos chilenos. Su diseño adaptable permite utilizarla desde un computador, tablet o teléfono.
 
-**[Abrir MiSaldo](https://55-49.github.io/misaldo/#inicio)**
+**[Abrir MiSaldo](https://55-49.github.io/misaldo/#espacio)**
 
 ## Funciones
 
@@ -13,13 +13,13 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Calendario, próximos vencimientos y resumen financiero.
 - Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
 - Tarjeta de presentación de MiSaldo, enlace para compartir y acceso rápido desde Mi espacio. No incluye información financiera.
-- Barra inferior flotante con acceso directo a Inicio, Movimientos, Cobros, Recordatorios y Dividir cuenta, más un menú con Calendario, Resumen, Objetos en préstamo y Mi espacio. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
+- Barra inferior flotante con acceso directo a Mi espacio, Movimientos, Cobros, Recordatorios y Dividir cuenta, más un menú de tarjetas con Calendario, Resumen, Objetos en préstamo y Configuración. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
 - Exportación e importación de respaldos locales en formato JSON.
 - Instalación como aplicación web progresiva (PWA) desde Mi espacio, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
 ## Organización de la interfaz
 
-Inicio concentra saldo, acciones de registro, pendientes y resumen mensual. Movimientos, Cobros y Resumen comparten accesos relacionados; Recordatorios, Calendario y Objetos en préstamo forman el grupo de organización. Mi espacio reúne actividad personal, herramientas y configuraciones desplegables. El catálogo de empresas se carga por grupos de 24 resultados.
+Mi espacio es el único panel principal: reúne saldo, acciones de registro, pendientes, resumen mensual, organización personal y configuraciones desplegables. El enlace anterior #inicio sigue siendo compatible y redirige a Mi espacio. Movimientos, Cobros y Resumen comparten accesos relacionados; Recordatorios, Calendario y Objetos en préstamo forman el grupo de organización. El catálogo de empresas se carga por grupos de 24 resultados.
 
 ## Uso y privacidad
 

@@ -4,11 +4,11 @@
   "short_name": "MiSaldo",
   "description": "Organiza tus ingresos, pagos, cobros y recordatorios personales.",
   "lang": "es-CL",
-  "start_url": "./#inicio",
+  "start_url": "./#espacio",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F4F6FA",
-  "theme_color": "#F4F6FA",
+  "background_color": "#F2F5FA",
+  "theme_color": "#F2F5FA",
   "icons": [
     {
       "src": "./icon-192.png",
