@@ -17,6 +17,10 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Exportación e importación de respaldos locales en formato JSON.
 - Instalación como aplicación web progresiva (PWA) desde Mi espacio, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
+## Organización de la interfaz
+
+Inicio concentra saldo, acciones de registro, pendientes y resumen mensual. Movimientos, Cobros y Resumen comparten accesos relacionados; Recordatorios, Calendario y Objetos en préstamo forman el grupo de organización. Mi espacio reúne actividad personal, herramientas y configuraciones desplegables. El catálogo de empresas se carga por grupos de 24 resultados.
+
 ## Uso y privacidad
 
 La aplicación comienza sin movimientos de ejemplo. No requiere una cuenta bancaria, inicio de sesión ni servidor de base de datos. Los movimientos se guardan en el almacenamiento local del navegador. No se sincronizan automáticamente entre dispositivos; se recomienda exportar respaldos periódicos y no publicar dichos respaldos en el repositorio. El almacenamiento local no equivale a cifrado y puede perderse si se borran los datos del navegador. Los logotipos externos pueden requerir conexión a Internet y sus marcas pertenecen a sus titulares.
