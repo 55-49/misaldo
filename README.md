@@ -2,6 +2,8 @@
 
 MiSaldo es una aplicación web independiente para organizar pagos, cobros, compromisos y vencimientos personales en pesos chilenos. Su diseño adaptable permite utilizarla desde un computador, tablet o teléfono.
 
+**[Abrir MiSaldo](https://55-49.github.io/misaldo/#inicio)**
+
 ## Funciones
 
 - Registro y seguimiento de pagos y cobros con fechas de vencimiento.
@@ -10,14 +12,19 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Catálogo de empresas y servicios, reconocimiento de marcas y personalización de logotipos.
 - Navegación inferior permanente, tema claro predeterminado y tema oscuro opcional.
 - Exportación e importación de respaldos locales en formato JSON.
+- Instalación como aplicación web progresiva (PWA) desde Mi espacio, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
 ## Uso y privacidad
 
 La aplicación comienza sin movimientos de ejemplo. No requiere una cuenta bancaria, inicio de sesión ni servidor de base de datos. Los movimientos se guardan en el almacenamiento local del navegador. No se sincronizan automáticamente entre dispositivos; se recomienda exportar respaldos periódicos y no publicar dichos respaldos en el repositorio. El almacenamiento local no equivale a cifrado y puede perderse si se borran los datos del navegador. Los logotipos externos pueden requerir conexión a Internet y sus marcas pertenecen a sus titulares.
 
+## Instalación
+
+En Mi espacio → Instalar MiSaldo, acepta la instalación cuando tu navegador lo permita. En iPhone o iPad, utiliza Safari → Compartir → Añadir a pantalla de inicio. La aplicación instalada conserva el almacenamiento local que permita el navegador; exporta un respaldo antes de cambiar de dispositivo o navegador. Los logotipos externos pueden no aparecer sin Internet.
+
 ## Publicación
 
-El archivo `index.html` contiene la aplicación. Para alojarla en GitHub Pages, selecciona **Settings → Pages → Deploy from a branch → main → /(root)** y guarda la configuración. Las actualizaciones posteriores de la rama de publicación se desplegarán automáticamente.
+El archivo `index.html` contiene la aplicación. `manifest.webmanifest`, `sw.js` y los iconos permiten instalarla y abrirla sin conexión. Para alojarla en GitHub Pages, selecciona **Settings → Pages → Deploy from a branch → main → /(root)** y guarda la configuración. Las actualizaciones posteriores de la rama de publicación se desplegarán automáticamente.
 
 ---
 
