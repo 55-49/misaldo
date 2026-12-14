@@ -9,7 +9,8 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Registro y seguimiento de pagos y cobros con fechas de vencimiento.
 - Cobros agrupados por persona, con control individual de obligaciones pendientes y recibidas.
 - Calendario, próximos vencimientos y resumen financiero.
-- Catálogo de empresas y servicios, reconocimiento de marcas y personalización de logotipos.
+- Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
+- Tarjeta de presentación de MiSaldo, enlace para compartir y acceso rápido desde Mi espacio. No incluye información financiera.
 - Navegación inferior permanente, tema claro predeterminado y tema oscuro opcional.
 - Exportación e importación de respaldos locales en formato JSON.
 - Instalación como aplicación web progresiva (PWA) desde Mi espacio, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
