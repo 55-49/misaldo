@@ -6,7 +6,9 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 
 ## Funciones
 
-- Registro y seguimiento de pagos y cobros con fechas de vencimiento.
+- Registro de ingresos, pagos y cobros, saldo disponible acumulado y saldo proyectado con compromisos pendientes.
+- Resumen mensual por fechas efectivas, recordatorios separados y control de objetos prestados por persona, con fechas de devolución opcionales.
+- Calculadora para dividir cuentas en pesos chilenos con descuentos, propina y reparto exacto de pesos; permite preparar pagos y cobros.
 - Cobros agrupados por persona, con control individual de obligaciones pendientes y recibidas.
 - Calendario, próximos vencimientos y resumen financiero.
 - Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
@@ -21,7 +23,7 @@ La aplicación comienza sin movimientos de ejemplo. No requiere una cuenta banca
 
 ## Instalación
 
-En Mi espacio → Instalar MiSaldo, acepta la instalación cuando tu navegador lo permita. En iPhone o iPad, utiliza Safari → Compartir → Añadir a pantalla de inicio. La aplicación instalada conserva el almacenamiento local que permita el navegador; exporta un respaldo antes de cambiar de dispositivo o navegador. Los logotipos externos pueden no aparecer sin Internet.
+Abre el sitio directamente en Chrome, Edge o Safari, fuera de navegadores integrados de otras aplicaciones. En Mi espacio → Instalar, acepta la instalación cuando tu navegador lo permita; si no aparece, sigue las instrucciones de instalación o creación de acceso directo. En iPhone o iPad, utiliza Safari → Compartir → Añadir a pantalla de inicio. La aplicación instalada conserva el almacenamiento local que permita el navegador; exporta un respaldo antes de cambiar de dispositivo o navegador. Los logotipos externos pueden no aparecer sin Internet.
 
 ## Publicación
 

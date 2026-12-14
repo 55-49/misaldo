@@ -2,7 +2,7 @@
   "id": "./",
   "name": "MiSaldo",
   "short_name": "MiSaldo",
-  "description": "Organiza tus pagos y cobros personales.",
+  "description": "Organiza tus ingresos, pagos, cobros y recordatorios personales.",
   "lang": "es-CL",
   "start_url": "./#inicio",
   "scope": "./",
@@ -21,6 +21,41 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Registrar y revisar ingresos",
+      "short_name": "Ingresos",
+      "url": "./#resumen",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Cosas prestadas",
+      "short_name": "Préstamos",
+      "url": "./#prestamos",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Dividir cuenta",
+      "short_name": "Calculadora",
+      "url": "./#calculadora",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
