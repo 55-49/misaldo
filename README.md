@@ -44,3 +44,5 @@ El archivo `index.html` contiene la aplicación. `manifest.webmanifest`, `sw.js`
 La navegación comparte cinco accesos principales en todos los tamaños. En tablet y escritorio se muestran sus nombres en la barra flotante; en teléfono vertical se priorizan los iconos. Los gestos táctiles recorren únicamente esas cinco pantallas.
 
 Interfaz compacta inspirada en InfoPol: encabezado con logotipo y buscador, menú lateral agrupado, cinco accesos flotantes y animaciones de contenido sin mantener la pantalla anterior visible.
+
+El menú lateral se abre al deslizar hacia la derecha desde Mi espacio o desde el borde izquierdo, y se cierra deslizando hacia la izquierda. La interfaz aprovecha el ancho disponible con columnas adaptables y límites de lectura en pantallas grandes.
