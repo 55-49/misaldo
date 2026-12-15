@@ -55,4 +55,6 @@ Los pagos reconocen marcas desde el concepto, sin campo de empresa separado. Los
 
 Mis plantas: fotos y registros de riego locales, fichas orientativas, revisiones configurables y acceso a PlantNet para identificación externa. No envía alertas con la aplicación cerrada. Cobros y préstamos admiten fechas indefinidas.
 
-Catálogo de 36 tipos de plantas con buscador, categorías, ilustraciones genéricas y colores para flores. Se retira la carga de fotos; los registros e historiales existentes se mantienen. Las frecuencias indican revisiones de humedad.
+Catálogo de 42 tipos de plantas con buscador, categorías, ilustraciones genéricas y colores para flores. Se retira la carga de fotos; los registros e historiales existentes se mantienen. Las frecuencias indican revisiones de humedad.
+
+Rutina diaria de cuidado de plantas: pendientes/listas/todas, guía de riego orientativa por especie, luz y cuidados. El riego se confirma según la humedad real; no existe una obligación de regar cada día. Historial local conservado.
