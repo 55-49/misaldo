@@ -48,3 +48,5 @@ Interfaz compacta inspirada en InfoPol: encabezado con logotipo y buscador, men�
 El menú lateral se abre al deslizar hacia la derecha desde Mi espacio o desde el borde izquierdo, y se cierra deslizando hacia la izquierda. La interfaz aprovecha el ancho disponible con columnas adaptables y límites de lectura en pantallas grandes.
 
 Mi espacio incluye sueldo mensual registrado como ingreso, pagos del mes, resto previsto del sueldo y opción de ocultar los dos saldos principales. Los cinco accesos inferiores tienen nombres en todos los dispositivos.
+
+Mi espacio prioriza el sueldo mensual; el saldo acumulado se conserva en Resumen. Los pagos pueden repetirse mensualmente y las suscripciones nuevas lo sugieren por defecto. Las cuotas se generan al abrir la aplicación o regresar a ella, hasta el mes actual; no hay notificaciones del sistema en segundo plano. Se conserva el día original, ajustándolo al último día de meses cortos. Los montos se muestran con separadores de miles.
