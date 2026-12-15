@@ -52,3 +52,5 @@ Mi espacio incluye sueldo mensual registrado como ingreso, pagos del mes, resto 
 Mi espacio prioriza el sueldo mensual; el saldo acumulado se conserva en Resumen. Los pagos pueden repetirse mensualmente y las suscripciones nuevas lo sugieren por defecto. Las cuotas se generan al abrir la aplicación o regresar a ella, hasta el mes actual; no hay notificaciones del sistema en segundo plano. Se conserva el día original, ajustándolo al último día de meses cortos. Los montos se muestran con separadores de miles.
 
 Los pagos reconocen marcas desde el concepto, sin campo de empresa separado. Los ingresos pueden repetirse mensualmente; el concepto Sueldo activa esta opción por defecto. Las listas usan filas compactas con acciones por iconos.
+
+Mis plantas: fotos y registros de riego locales, fichas orientativas, revisiones configurables y acceso a PlantNet para identificación externa. No envía alertas con la aplicación cerrada. Cobros y préstamos admiten fechas indefinidas.
