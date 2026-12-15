@@ -46,3 +46,5 @@ La navegación comparte cinco accesos principales en todos los tamaños. En tabl
 Interfaz compacta inspirada en InfoPol: encabezado con logotipo y buscador, menú lateral agrupado, cinco accesos flotantes y animaciones de contenido sin mantener la pantalla anterior visible.
 
 El menú lateral se abre al deslizar hacia la derecha desde Mi espacio o desde el borde izquierdo, y se cierra deslizando hacia la izquierda. La interfaz aprovecha el ancho disponible con columnas adaptables y límites de lectura en pantallas grandes.
+
+Mi espacio incluye sueldo mensual registrado como ingreso, pagos del mes, resto previsto del sueldo y opción de ocultar los dos saldos principales. Los cinco accesos inferiores tienen nombres en todos los dispositivos.
