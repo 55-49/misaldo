@@ -13,7 +13,7 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Calendario, próximos vencimientos y resumen financiero.
 - Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
 - Tarjeta de presentación de MiSaldo, enlace para compartir y acceso desde Configuración. No incluye información financiera.
-- Barra inferior flotante: en escritorio, cinco accesos y Más; en móvil, nueve iconos desplazables sin menú Más. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
+- Barra inferior flotante: en escritorio, cinco accesos y Más; en móvil, seis iconos principales y menú lateral. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
 - Exportación e importación de respaldos locales en formato JSON.
 - Instalación como aplicación web progresiva (PWA) desde Configuración, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
@@ -23,7 +23,7 @@ Mi espacio es el único panel principal: reúne saldo, acciones de registro, pen
 
 ## Navegación móvil y configuración
 
-Mi espacio es el único panel principal. Configuración tiene su propia pantalla con apariencia, logotipos, respaldos, compartir e instalar. En escritorio se accede mediante Más → Configuración. En móvil, la barra inferior presenta todas las secciones como iconos y permite desplazarlas horizontalmente; también se puede deslizar el contenido de una pantalla a otra sin tocar los controles. Los títulos se mantienen en cada pantalla y los iconos se pueden pulsar.
+Mi espacio es el único panel principal. Configuración tiene su propia pantalla con apariencia, logotipos, respaldos, compartir e instalar. En escritorio se accede mediante Más → Configuración. En móvil, seis iconos principales, menú lateral con todas las secciones, accesos superiores a recordatorios y calendario, y transiciones horizontales entre pantallas. Se conserva el gesto de deslizar para navegar. Los títulos se mantienen en cada pantalla y los iconos se pueden pulsar.
 
 ## Uso y privacidad
 
