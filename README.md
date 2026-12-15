@@ -42,3 +42,5 @@ El archivo `index.html` contiene la aplicación. `manifest.webmanifest`, `sw.js`
 Última actualización: 15 de diciembre de 2026.
 
 La navegación comparte cinco accesos principales en todos los tamaños. En tablet y escritorio se muestran sus nombres en la barra flotante; en teléfono vertical se priorizan los iconos. Los gestos táctiles recorren únicamente esas cinco pantallas.
+
+Interfaz compacta inspirada en InfoPol: encabezado con logotipo y buscador, menú lateral agrupado, cinco accesos flotantes y animaciones de contenido sin mantener la pantalla anterior visible.
