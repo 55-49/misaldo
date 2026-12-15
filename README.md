@@ -21,6 +21,10 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 
 Mi espacio es el único panel principal: reúne saldo, acciones de registro, pendientes, resumen mensual, organización personal y configuraciones desplegables. El enlace anterior #inicio sigue siendo compatible y redirige a Mi espacio. Movimientos, Cobros y Resumen comparten accesos relacionados; Recordatorios, Calendario y Objetos en préstamo forman el grupo de organización. El catálogo de empresas se carga por grupos de 24 resultados.
 
+## Navegación móvil y configuración
+
+Mi espacio es el único panel principal. Configuración tiene su propia pantalla con apariencia, logotipos, respaldos, compartir e instalar. En escritorio se accede mediante Más → Configuración. En móvil, la barra inferior presenta todas las secciones como iconos y permite desplazarlas horizontalmente; también se puede deslizar el contenido de una pantalla a otra sin tocar los controles. Los títulos se mantienen en cada pantalla y los iconos se pueden pulsar.
+
 ## Uso y privacidad
 
 La aplicación comienza sin movimientos de ejemplo. No requiere una cuenta bancaria, inicio de sesión ni servidor de base de datos. Los movimientos se guardan en el almacenamiento local del navegador. No se sincronizan automáticamente entre dispositivos; se recomienda exportar respaldos periódicos y no publicar dichos respaldos en el repositorio. El almacenamiento local no equivale a cifrado y puede perderse si se borran los datos del navegador. Los logotipos externos pueden requerir conexión a Internet y sus marcas pertenecen a sus titulares.
@@ -35,4 +39,4 @@ El archivo `index.html` contiene la aplicación. `manifest.webmanifest`, `sw.js`
 
 ---
 
-Última actualización: 14 de diciembre de 2026.
+Última actualización: 15 de diciembre de 2026.
