@@ -13,7 +13,7 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Calendario, próximos vencimientos y resumen financiero.
 - Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
 - Tarjeta de presentación de MiSaldo, enlace para compartir y acceso desde Configuración. No incluye información financiera.
-- Barra inferior flotante: en escritorio, cinco accesos y Más; en móvil, cinco iconos principales y menú lateral. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
+- Barra inferior con cinco accesos principales en todos los formatos. En tablet y escritorio aparecen los nombres; en móvil vertical, solo los iconos. Menú lateral y accesos superiores a recordatorios y calendario.
 - Exportación e importación de respaldos locales en formato JSON.
 - Instalación como aplicación web progresiva (PWA) desde Configuración, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
@@ -23,7 +23,7 @@ Mi espacio es el único panel principal: reúne saldo, acciones de registro, pen
 
 ## Navegación móvil y configuración
 
-Mi espacio es el único panel principal. Configuración tiene su propia pantalla con apariencia, logotipos, respaldos, compartir e instalar. En escritorio se accede mediante Más → Configuración. En móvil, cinco iconos principales, menú lateral con todas las secciones, accesos superiores a recordatorios y calendario, y transiciones horizontales entre pantallas. El gesto de deslizar cambia exclusivamente entre las cinco secciones de la barra inferior; recordatorios y calendario tienen accesos superiores. Los títulos se mantienen en cada pantalla y los iconos se pueden pulsar.
+Mi espacio es el único panel principal. Configuración tiene su propia pantalla con apariencia, logotipos, respaldos, compartir e instalar. Se accede desde el menú lateral → Configuración. En todos los formatos hay cinco accesos principales, menú lateral y transiciones horizontales; en pantallas táctiles se puede deslizar entre las cinco secciones. El gesto de deslizar cambia exclusivamente entre las cinco secciones de la barra inferior; recordatorios y calendario tienen accesos superiores. Los títulos se mantienen en cada pantalla y los iconos se pueden pulsar.
 
 ## Uso y privacidad
 
