@@ -12,14 +12,14 @@ MiSaldo es una aplicación web independiente para organizar pagos, cobros, compr
 - Cobros agrupados por persona, con control individual de obligaciones pendientes y recibidas.
 - Calendario, próximos vencimientos y resumen financiero.
 - Catálogo de empresas y servicios, reconocimiento de marcas y búsqueda de logotipos desde referencias conocidas o dominios oficiales; selección y personalización local.
-- Tarjeta de presentación de MiSaldo, enlace para compartir y acceso rápido desde Mi espacio. No incluye información financiera.
-- Barra inferior flotante con acceso directo a Mi espacio, Movimientos, Cobros, Recordatorios y Dividir cuenta, más un menú de tarjetas con Calendario, Resumen, Objetos en préstamo y Configuración. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
+- Tarjeta de presentación de MiSaldo, enlace para compartir y acceso desde Configuración. No incluye información financiera.
+- Barra inferior flotante: en escritorio, cinco accesos y Más; en móvil, nueve iconos desplazables sin menú Más. Indicadores de pendientes, paleta azul sobria con acentos suaves por sección, ilustraciones vectoriales locales y tema claro y oscuro.
 - Exportación e importación de respaldos locales en formato JSON.
-- Instalación como aplicación web progresiva (PWA) desde Mi espacio, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
+- Instalación como aplicación web progresiva (PWA) desde Configuración, acceso sin conexión al sitio tras la primera carga y opción de solicitar almacenamiento persistente.
 
 ## Organización de la interfaz
 
-Mi espacio es el único panel principal: reúne saldo, acciones de registro, pendientes, resumen mensual, organización personal y configuraciones desplegables. El enlace anterior #inicio sigue siendo compatible y redirige a Mi espacio. Movimientos, Cobros y Resumen comparten accesos relacionados; Recordatorios, Calendario y Objetos en préstamo forman el grupo de organización. El catálogo de empresas se carga por grupos de 24 resultados.
+Mi espacio es el único panel principal: reúne saldo, acciones de registro, pendientes, resumen mensual y organización personal. El enlace anterior #inicio sigue siendo compatible y redirige a Mi espacio. En escritorio, Movimientos, Cobros y Resumen comparten accesos relacionados; Recordatorios, Calendario y Objetos en préstamo forman el grupo de organización. El catálogo de empresas se carga por grupos de 24 resultados.
 
 ## Navegación móvil y configuración
 
@@ -31,7 +31,7 @@ La aplicación comienza sin movimientos de ejemplo. No requiere una cuenta banca
 
 ## Instalación
 
-Abre el sitio directamente en Chrome, Edge o Safari, fuera de navegadores integrados de otras aplicaciones. En Mi espacio → Instalar, acepta la instalación cuando tu navegador lo permita; si no aparece, sigue las instrucciones de instalación o creación de acceso directo. En iPhone o iPad, utiliza Safari → Compartir → Añadir a pantalla de inicio. La aplicación instalada conserva el almacenamiento local que permita el navegador; exporta un respaldo antes de cambiar de dispositivo o navegador. Los logotipos externos pueden no aparecer sin Internet.
+Abre el sitio directamente en Chrome, Edge o Safari, fuera de navegadores integrados de otras aplicaciones. En Configuración → Instalar, acepta la instalación cuando tu navegador lo permita; si no aparece, sigue las instrucciones de instalación o creación de acceso directo. En iPhone o iPad, utiliza Safari → Compartir → Añadir a pantalla de inicio. La aplicación instalada conserva el almacenamiento local que permita el navegador; exporta un respaldo antes de cambiar de dispositivo o navegador. Los logotipos externos pueden no aparecer sin Internet.
 
 ## Publicación
 
