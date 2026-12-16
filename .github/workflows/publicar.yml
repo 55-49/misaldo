@@ -27,8 +27,9 @@ jobs:
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png .nojekyll _site/
           mkdir -p _site/assets
-          cp assets/plantas-fotos-v1.js _site/assets/
+          cp assets/plantas-fotos-v1.js assets/plantas-fotos-v2.js _site/assets/
           test -s _site/assets/plantas-fotos-v1.js
+          test -s _site/assets/plantas-fotos-v2.js
           test -s _site/index.html
           grep -q 'id="splitParticipants"' _site/index.html
           grep -q 'id="salaryRest"' _site/index.html
