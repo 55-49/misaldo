@@ -1813,7 +1813,7 @@ function render(){
    const total=sum(lines.map(k=>charge(x,t,i,k))), outstanding=sum(lines.filter(k=>!paid[k]).map(k=>charge(x,t,i,k)));
    return '<article class="rent-tenant"><div class="rent-person-title"><h3>'+text(t.name)+'</h3><strong>'+fmt(total)+'</strong></div><p class="rent-state '+(!outstanding?'rent-paid':(!paid.renta&&due<now()?'rent-overdue':''))+'">'+(!outstanding?'Al día':fmt(outstanding)+' pendiente')+'</p><ul class="rent-lines">'+lines.map(k=>'<li><span>'+kindLabel(k)+' · <strong>'+fmt(charge(x,t,i,k))+'</strong>'+(paid[k]?' <small class="rent-paid">✓ '+readable(paid[k])+'</small>':'')+'</span><button type="button" class="rent-pay" aria-pressed="'+Boolean(paid[k])+'" data-rent-action="pay" data-property="'+p.id+'" data-tenant="'+t.id+'" data-kind="'+k+'" aria-label="'+text((paid[k]?'Desmarcar ':'Marcar recibido: ')+kindLabel(k)+' de '+t.name)+'">'+glyph(paid[k]?'paid':'pay')+'<small>'+(paid[k]?'Recibido':'Marcar')+'</small></button></li>').join('')+'</ul></article>';
   }).join('');
-  return '<article class="card rent-card"><div class="rent-card-title"><div class="rent-property-head">'+rentIcon("home")+'<div><small>'+x.type+'</small><h2>'+text(x.name)+'</h2><p>Arriendo '+fmt(rentTotal)+' · vence el '+readable(due)+'</p></div></div><div class="rent-actions"><button type="button" class="secondary rent-control" data-rent-action="services" data-property="'+p.id+'">'+rentIcon("water")+'Gastos del mes</button><button type="button" class="secondary rent-control" data-rent-action="edit" data-property="'+p.id+'">'+rentIcon("edit")+'Editar propiedad</button></div></div><div class="rent-tenant-grid">'+people+'</div>'+(p.end?'<p><small>Finaliza en '+p.end+'. Se conserva el historial.</small></p>':'')+'</article>';
+  return '<article class="card rent-card"><div class="rent-card-title"><div class="rent-property-head">'+rentIcon("home")+'<div><small>'+x.type+'</small><h2>'+text(p.name)+'</h2><p>Arriendo '+fmt(rentTotal)+' · vence el '+readable(due)+'</p></div></div><div class="rent-actions"><button type="button" class="secondary rent-control" data-rent-action="services" data-property="'+p.id+'">'+rentIcon("water")+'Gastos del mes</button><button type="button" class="secondary rent-control" data-rent-action="edit" data-property="'+p.id+'">'+rentIcon("edit")+'Editar propiedad</button></div></div><div class="rent-tenant-grid">'+people+'</div>'+(p.end?'<p><small>Finaliza en '+p.end+'. Se conserva el historial.</small></p>':'')+'</article>';
  }).join('');
  const other=db.properties.filter(p=>!items.some(q=>q.p.id===p.id));
  const empty=canWrite?'<div class="card rent-card"><h2>'+(!db.properties.length?'Aún no tienes arriendos':'No hay cobros en este mes')+'</h2><p>'+(!db.properties.length?'Agrega una propiedad y asigna el monto que paga cada persona.':'Elige otro mes para ver el detalle.')+'</p></div>':'<div class="card rent-card"><h2>No se pudo leer el almacenamiento de Arriendos</h2><p>No se sobrescribieron tus datos.</p></div>';
@@ -1842,7 +1842,7 @@ function openEditor(action,p){
  by('rentEditorTitle').textContent=action==='services'?'Gastos del mes':p?'Editar propiedad':'Nueva propiedad';
  if(action==='services'){
   const x=p.months[m]||monthDoc(p,m), people=x.people.length;
-  by('rentFields').innerHTML='<p>'+text(x.name)+' · '+m+'. Ingresa el total de cada cuenta. '+(people===1?'Se asignará al arrendatario.':'Se divide en '+people+' partes iguales.')+'</p><div class="rent-form-grid">'+Object.entries(serviceLabels).map(([k,label])=>{
+  by('rentFields').innerHTML='<p>'+text(p.name)+' · '+m+'. Ingresa el total de cada cuenta. '+(people===1?'Se asignará al arrendatario.':'Se divide en '+people+' partes iguales.')+'</p><div class="rent-form-grid">'+Object.entries(serviceLabels).map(([k,label])=>{
    const disabled=x.people.some(t=>x.payments[t.id]?.[k]);
    return '<label>'+label+' '+pesoInput(k,x.services[k],{disabled})+'</label>';
   }).join('')+'</div><p id="rentLocked"><small>Para editar una cuenta con pagos registrados, primero desmárcalos.</small></p>';
@@ -1905,6 +1905,12 @@ form.addEventListener('submit',e=>{
   }
   if(!okPeople(people))return err('Agrega entre 1 y '+MAX_PEOPLE+' arrendatarios.');
   if(p){
+   const titleOnly=type===p.type&&day===p.day&&end===(p.end??null)&&people.length===p.people.length&&people.every((t,i)=>t.id===p.people[i].id&&t.name===p.people[i].name&&t.rent===p.people[i].rent);
+   if(titleOnly){
+    p.name=name;
+    if(save(d)){dlg.close();render();notify('Propiedad guardada');}
+    return;
+   }
    const current=thisMonth();
    carry(p,monthAfter(current,-1));
    const locked=x=>Object.values(x.services).some(n=>n>0)||Object.values(x.payments).some(v=>Object.keys(v).length);
