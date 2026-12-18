@@ -890,36 +890,66 @@ html body .topinner>:is(.header-menu,.header-action):not(:hover):not(:focus-visi
 
 @media(max-width:480px){.cal-mini-grid .day{min-height:32px}.cal-legend{gap:.35rem .65rem}}
 </style><style id="rentStyles">
-#arriendos{--rent-accent:#215acb;--rent-soft:#eff5ff;--rent-border:#dbe6f7;min-width:0}
-[data-theme=dark] #arriendos{--rent-accent:#9fc3ff;--rent-soft:#202c43;--rent-border:#35445c}
-#arriendos .rent-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:clamp(14px,3vw,24px);border-radius:22px;background:var(--rent-soft);border:1px solid var(--rent-border);flex-wrap:wrap}
-#arriendos h1,#arriendos h2,#arriendos h3{margin:0;overflow-wrap:anywhere}
-#arriendos h1{font-size:clamp(23px,4vw,32px)}#arriendos h2{font-size:17px}#arriendos h3{font-size:15px}
-#arriendos p{margin:5px 0}
-#arriendos .rent-heading{display:flex;align-items:center;gap:12px;min-width:0}
-.rent-symbol{display:grid;place-items:center;background:var(--rent-accent);color:var(--rent-soft);border-radius:15px;width:46px;height:46px;flex:none}
-.rent-symbol svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#arriendos .rent-toolbar,#arriendos .rent-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#arriendos .rent-toolbar{justify-content:space-between;margin:14px 0}
-#arriendos button,#rentEditor button{min-height:42px}
-#arriendos .rent-stats,#arriendos .rent-tenant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-#arriendos .rent-tenant-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:11px}
-#arriendos .rent-stat{min-width:0;background:var(--rent-soft);border:1px solid var(--rent-border);border-radius:14px;padding:10px}
-#arriendos .rent-stat strong{display:block;margin-top:4px;color:var(--rent-accent);font-size:clamp(14px,3.7vw,22px);overflow-wrap:anywhere}
-#arriendos .rent-card{margin-top:12px;padding:clamp(12px,2vw,18px);min-width:0}
-#arriendos .rent-card-title,#arriendos .rent-person-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#arriendos .rent-tenant{border:1px solid var(--rent-border);border-radius:15px;padding:11px;min-width:0}
-#arriendos .rent-lines{list-style:none;margin:8px 0 0;padding:0}
-#arriendos .rent-lines li{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--rent-border)}
-#arriendos .rent-paid{color:#15794e;font-weight:700}[data-theme=dark] #arriendos .rent-paid{color:#83dfb0}
-#arriendos .rent-overdue{color:#a14323;font-weight:700}[data-theme=dark] #arriendos .rent-overdue{color:#ffb69e}
-#arriendos .rent-backup{margin:14px 0}#arriendos .rent-backup summary{cursor:pointer;min-height:42px;align-content:center}
-#rentEditor form{display:grid;gap:12px}#rentEditor h2,#rentEditor p,#rentEditor fieldset{margin:0}
-#rentEditor label{display:grid;gap:3px}#rentEditor fieldset{min-width:0;border:1px solid currentColor;border-radius:12px;padding:10px}
-#rentEditor .rent-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-#rentEditor .rent-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-#rentEditor input{max-width:100%;min-width:0}
+#arriendos,#rentEditor{--rent-accent:#215acb;--rent-soft:#eef4ff;--rent-border:#dce6f5;--rent-green:#147351;--rent-green-bg:#e7f7ef;--rent-orange:#9b4a17;--rent-orange-bg:#fff1df;min-width:0}
+[data-theme=dark] :is(#arriendos,#rentEditor){--rent-accent:#a8c7ff;--rent-soft:#222f47;--rent-border:#384862;--rent-green:#8ae5ba;--rent-green-bg:#183a30;--rent-orange:#ffc78c;--rent-orange-bg:#462f23}
+#arriendos h1,#arriendos h2,#arriendos h3,#rentEditor h2{margin:0;overflow-wrap:anywhere;line-height:1.2}
+#arriendos h1{font-size:clamp(21px,3vw,28px)}#arriendos h2{font-size:16px}#arriendos h3{font-size:14px}
+#arriendos p{margin:3px 0}#arriendos small,#rentEditor small{color:var(--muted);font-size:11px}
+#arriendos .rent-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:17px;background:var(--rent-soft);border:1px solid var(--rent-border)}
+#arriendos .rent-heading{display:flex;align-items:center;gap:9px;min-width:0}
+#arriendos .rent-heading p{font-size:12px;color:var(--muted)}
+.rent-symbol,.rent-kpi-icon{display:grid;place-items:center;border-radius:11px;width:38px;height:38px;flex:none;color:var(--rent-accent);background:var(--white)}
+.rent-symbol svg,.rent-kpi-icon svg,#arriendos .rent-pay svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#arriendos .rent-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#arriendos .rent-toolbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;border-top:1px solid var(--rent-border);padding-top:7px}
+#arriendos .rent-toolbar label{font-size:12px;font-weight:700}
+#arriendos .rent-toolbar input{width:min(160px,44vw);min-width:0;min-height:38px;padding:4px 7px;font-size:13px}
+#arriendos button,#rentEditor button{min-height:39px}
+#arriendos .rent-control,#rentEditor .rent-control{font-size:12px;padding:6px 9px;line-height:1.15;min-width:0;border-radius:9px}
+#arriendos .rent-month-step{font-size:20px;min-width:37px;padding:0 8px}
+#arriendos .rent-stats,#arriendos .rent-tenant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#arriendos .rent-stats{margin:8px 0}
+#arriendos .rent-tenant-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,213px),1fr));margin-top:8px}
+#arriendos .rent-stat{min-width:0;display:flex;align-items:center;gap:6px;padding:8px 7px;border:1px solid var(--rent-border);border-radius:12px;background:var(--white)}
+#arriendos .rent-stat .rent-kpi-icon{width:28px;height:28px;background:var(--rent-soft)}
+#arriendos .rent-stat .rent-kpi-icon svg{width:16px;height:16px}
+#arriendos .rent-stat[data-tone=received] .rent-kpi-icon{color:var(--rent-green);background:var(--rent-green-bg)}
+#arriendos .rent-stat[data-tone=pending] .rent-kpi-icon{color:var(--rent-orange);background:var(--rent-orange-bg)}
+#arriendos .rent-stat small{display:block;line-height:1.1}#arriendos .rent-stat strong{display:block;margin-top:2px;font-size:clamp(13px,2.8vw,19px);line-height:1.12;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#arriendos .rent-card{margin:8px 0 0;padding:10px 11px;min-width:0;border-radius:14px}
+#arriendos .rent-card-title,#arriendos .rent-person-title{display:flex;align-items:center;justify-content:space-between;gap:5px 9px;flex-wrap:wrap}
+#arriendos .rent-tenant{border:1px solid var(--rent-border);border-radius:10px;padding:7px 8px;min-width:0}
+#arriendos .rent-person-title strong,#arriendos .rent-lines strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#arriendos .rent-tenant p{font-size:11px}
+#arriendos .rent-lines{list-style:none;margin:4px 0 0;padding:0}
+#arriendos .rent-lines li{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:1px 0;border-top:1px solid var(--rent-border);font-size:12px}
+#arriendos button.rent-pay{min-height:39px;min-width:39px;display:grid;place-items:center;padding:0;border-radius:9px;background:transparent;color:var(--rent-accent)}
+#arriendos button.rent-pay:hover,#arriendos button.rent-pay:focus-visible{background:var(--rent-soft)}
+#arriendos button.rent-pay[aria-pressed=true],#arriendos .rent-paid{color:var(--rent-green);font-weight:700}
+#arriendos .rent-overdue{color:var(--rent-orange);font-weight:700}
+#arriendos .rent-backup{margin:8px 0}#arriendos .rent-backup summary{cursor:pointer;min-height:40px;align-content:center;font-size:12px}
+#rentEditor{width:min(535px,calc(100% - 20px));max-height:calc(100dvh - 22px);overflow:auto;border-radius:16px}
+#rentEditor form,#rentFields,#rentTenants{display:grid;gap:8px}
+#rentEditor h2{font-size:19px}#rentEditor p,#rentEditor fieldset{margin:0}
+#rentEditor label{display:grid;gap:3px;min-width:0;font-size:12px;font-weight:650}
+#rentEditor fieldset{min-width:0;border:1px solid var(--rent-border);border-radius:10px;padding:6px 8px 8px}
+#rentEditor legend{font-size:12px;font-weight:750;padding:0 3px}
+#rentEditor .rent-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:6px 8px;align-items:end}
+#rentEditor .rent-person-form .rent-form-grid{grid-template-columns:minmax(0,1fr) minmax(0,.78fr) auto}
+#rentEditor .rent-actions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+#rentEditor :is(input,select){max-width:100%;min-width:0;min-height:39px;font-size:16px;padding:5px 7px}
+#rentEditor .rent-money-field{position:relative;display:flex;align-items:center}
+#rentEditor .rent-money-field span{position:absolute;left:9px;pointer-events:none;color:var(--rent-green);font-weight:750}
+#rentEditor .rent-money-field input{width:100%;padding-left:23px;font-variant-numeric:tabular-nums}
+#rentEditor .rent-remove{min-width:37px;font-size:17px;padding:4px 6px}
+#rentEditor .rent-form-footer{position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--rent-border);padding:7px 0 2px}
 [data-nav-tone=arriendos]{--nav-tone:#2563c9;--nav-tint:#eaf2ff}
+@media(max-width:540px){
+ #arriendos .rent-hero{gap:7px;padding:8px 9px}#arriendos .rent-heading p{display:none}
+ #arriendos .rent-stat{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+ #arriendos .rent-card{padding:8px}
+}
+@media(max-width:355px){#arriendos .rent-toolbar label{width:100%}#arriendos .rent-hero .rent-symbol{width:29px;height:29px}#rentEditor .rent-person-form .rent-form-grid{grid-template-columns:minmax(0,1fr) minmax(0,.85fr) auto}}
 </style>
 </head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><symbol id="stateLeft" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="stateRight" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="home" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path><path d="M2 11.5 12 3l10 8.5"></path></symbol><symbol id="profileShared" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0"/></g></symbol><symbol id="plantDrop" viewBox="0 0 24 24"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/><path d="M9 16c0 2 1 3 3 3"/></symbol><symbol id="menuSide" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></g></symbol><symbol id="moreNav" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-width="2.2"/></symbol><symbol id="settingsNav" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4m5 0h7M4 17h9m5 0h2"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></g></symbol><symbol id="calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></symbol><symbol id="shareAppIcon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></g></symbol><symbol id="installAppIcon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v9m-4-4 4 4 4-4M11 19h2"/></symbol><symbol id="wallet" viewbox="0 0 24 24"><rect height="15" rx="4" width="18" x="3" y="5"></rect><path d="M4 6.5 16 3v2M21 10h-5a3 3 0 0 0 0 6h5"></path><path d="M16 13h.01"></path></symbol><symbol id="calendar" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></g></symbol><symbol id="chart" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><path d="M7 16v-3m5 3V8m5 8v-5" stroke-width="2.8"></path></symbol><symbol id="user" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></symbol><symbol id="plus" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol><symbol id="bell" viewbox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 5-1 7-3 9h18c-2-2-3-4-3-9M10 20a2 2 0 0 0 4 0"></path></symbol><symbol id="search" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></g></symbol><symbol id="up" viewbox="0 0 24 24"><path d="M4 20 20 4m-9 0h9v9"></path></symbol><symbol id="down" viewbox="0 0 24 24"><path d="M4 4 20 20m-9 0h9v-9"></path></symbol><symbol id="check" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></symbol><symbol id="clock" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol><symbol id="bolt" viewbox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"></path></symbol><symbol id="card" viewbox="0 0 24 24"><rect height="14" rx="4" width="18" x="3" y="5"></rect><path d="M3 10h18m-14 5h4m4 0h2"></path></symbol><symbol id="wifi" viewbox="0 0 24 24"><path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 4a5 5 0 0 1 6 0m-3 4h.01"></path></symbol><symbol id="people" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20v-2a7 7 0 0 1 14 0v2M16 5a3.5 3.5 0 0 1 0 7m2 2a6 6 0 0 1 4 6"></path></symbol><symbol id="water" viewbox="0 0 24 24"><path d="M12 2c-3 5-7 8.5-7 13a7 7 0 0 0 14 0c0-4.5-4-8-7-13zM8 15a4 4 0 0 0 4 4"></path></symbol><symbol id="gas" viewbox="0 0 24 24"><path d="M12 2c1 5 6 7 7 12a7 7 0 1 1-14 0c0-3 2-5 4-7 0 3 1 4 2 5 2-3 2-6 1-10z"></path><path d="M12 15c-4 4 1 7 3 3"></path></symbol><symbol id="bank" viewbox="0 0 24 24"><path d="M3 9 12 3l9 6H3Zm2 11h14M3 22h18M7 10v8m5-8v8m5-8v8"></path></symbol><symbol id="play" viewbox="0 0 24 24"><rect height="14" rx="4" width="18" x="3" y="5"></rect><path d="m10 9 5 3-5 3z"></path></symbol><symbol id="car" viewbox="0 0 24 24"><path d="m5 10 2-5h10l2 5M3 16v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4zM5 16v3m14-3v3M7 13h.01m10 0h.01"></path></symbol><symbol id="sport" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m12 8 4 3-2 5h-4l-2-5 4-3zm0-5v5m9 4-5-1m2 8-4-3m-8 3 4-3m-7-4 5-1"></path></symbol><symbol id="health" viewbox="0 0 24 24"><path d="M20 5a5 5 0 0 0-8 2 5 5 0 0 0-8-2C-1 11 8 18 12 21c4-3 13-10 8-16z"></path><path d="M7 12h3l2-3 2 5 2-2h2"></path></symbol><symbol id="shield" viewbox="0 0 24 24"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"></path><path d="m8 12 3 3 5-6"></path></symbol><symbol id="book" viewbox="0 0 24 24"><path d="M12 6C9 3 5 3 2 5v15c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 1zm0 0v14"></path></symbol><symbol id="bag" viewbox="0 0 24 24"><rect height="14" rx="3" width="16" x="4" y="7"></rect><path d="M8 8V6a4 4 0 0 1 8 0v2"></path></symbol><symbol id="sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></symbol><symbol id="moon" viewbox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"></path></symbol><symbol id="edit" viewbox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"></path></symbol><symbol id="trash" viewbox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"></path></symbol><symbol id="undo" viewbox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12M4 10l5-5m-5 5 5 5"></path></symbol><symbol id="close" viewbox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g></symbol><symbol id="download" viewbox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path></symbol><symbol id="cart" viewbox="0 0 24 24"><path d="M3 4h2l2.5 11h11l2-8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol><symbol id="food" viewbox="0 0 24 24"><path d="M4 3v7a3 3 0 006 0V3M7 3v18M17 3c-3 4-3 7 0 9h3V3M20 12v9"></path></symbol><symbol id="scissors" viewbox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="m8 8 12 12M8 16 20 4"></path></symbol><symbol id="wash" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><circle cx="12" cy="13" r="5"></circle><path d="M4 7h16M7 5h1"></path></symbol><symbol id="tool" viewbox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-3 2-3-3z"></path></symbol></defs></svg>
 <header class="top"><div class="topinner"><button type="button" id="sideMenuToggle" class="round header-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideMenu"><svg><use href="#menuSide"/></svg></button><button class="brand" data-go="espacio" aria-label="MiSaldo, Mi espacio"><span class="logo app-logo"><img src="./icon-192.png" width="42" height="42" alt=""></span></button><label class="search"><svg><use href="#search"></use></svg><input aria-label="Buscar pagos o cobros" id="searchInput" placeholder="Buscar"/></label><button type="button" class="round header-action header-tools" data-go="calculadora" aria-label="Dividir cuenta" title="Dividir cuenta"><svg><use href="#calculator"/></svg></button><span id="headerReminderCount" hidden></span><button type="button" class="round header-action plant-shortcut" data-go="plantas" aria-label="Mis plantas" title="Mis plantas"><svg><use href="#plantDrop"/></svg><span id="plantCount" class="nav-count" hidden></span></button><button type="button" class="round header-action" data-go="calendario" aria-label="Calendario" title="Calendario"><svg><use href="#calendar"/></svg><span class="nav-count header-cal-count" id="calendarBadge" aria-hidden="true" hidden></span></button></div></header>
@@ -934,16 +964,16 @@ html body .topinner>:is(.header-menu,.header-action):not(:hover):not(:focus-visi
 
 <section class="view" id="arriendos" hidden aria-labelledby="rentTitle">
   <header class="rent-hero">
-    <div class="rent-heading"><span class="rent-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM10 20v-6h4v6"/></svg></span><div><h1 id="rentTitle">Arriendos</h1><p>Propiedades, cobros mensuales y gastos compartidos.</p></div></div>
-    <button type="button" class="primary" id="rentAdd">+ Nueva propiedad</button>
+    <div class="rent-heading"><span class="rent-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM10 20v-6h4v6"/></svg></span><div><h1 id="rentTitle">Arriendos</h1><p>Propiedades y cobros mensuales</p></div></div>
+    <button type="button" class="primary rent-control" id="rentAdd">+ Nueva propiedad</button>
+    <div class="rent-toolbar"><label for="rentMonth">Mes de cobro</label><div class="rent-actions"><button type="button" class="secondary rent-control rent-month-step" id="rentPrev" aria-label="Mes anterior">‹</button><input type="month" id="rentMonth" min="2000-01" max="2199-12"><button type="button" class="secondary rent-control rent-month-step" id="rentNext" aria-label="Mes siguiente">›</button><button type="button" class="secondary rent-control" id="rentCurrent">Este mes</button></div></div>
   </header>
-  <div class="rent-toolbar"><label for="rentMonth">Mes de cobro</label><div class="rent-actions"><button type="button" class="secondary" id="rentPrev" aria-label="Mes anterior">‹</button><input type="month" id="rentMonth" min="2000-01" max="2199-12"><button type="button" class="secondary" id="rentNext" aria-label="Mes siguiente">›</button><button type="button" class="secondary" id="rentCurrent">Mes actual</button></div></div>
   <div id="rentTotals" class="rent-stats" aria-label="Resumen del mes"></div>
   <div id="rentList"></div>
-  <details class="rent-backup"><summary>Datos y respaldo de Arriendos</summary><p>Estos datos se guardan en este navegador. Para llevarlos a otro dispositivo, exporta e importa un respaldo.</p><div class="rent-actions"><button type="button" class="secondary" id="rentExport">Exportar arriendos</button><button type="button" class="secondary" id="rentImport">Importar arriendos</button><input type="file" accept=".json,application/json" id="rentFile" hidden></div></details>
+  <details class="rent-backup"><summary>Respaldo de Arriendos</summary><p>Los datos se guardan en este navegador. Exporta un respaldo para trasladarlos a otro dispositivo.</p><div class="rent-actions"><button type="button" class="secondary rent-control" id="rentExport">Exportar arriendos</button><button type="button" class="secondary rent-control" id="rentImport">Importar arriendos</button><input type="file" accept=".json,application/json" id="rentFile" hidden></div></details>
 </section>
 <section class="view" hidden id="configuracion"><div class="headrow section-intro"><svg class="section-art" aria-hidden="true" viewBox="0 0 120 90"><circle cx="67" cy="45" r="39" fill="currentColor" opacity=".10"/><circle cx="67" cy="45" r="31" fill="var(--white)" stroke="currentColor" stroke-opacity=".25"/><g transform="translate(43 21) scale(2)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#settingsNav" width="24" height="24"/></g></svg><div><div class="eyebrow">Personaliza MiSaldo</div><h1>Configuración</h1><p>Apariencia, privacidad y aplicación.</p></div></div><div class="card quick settings-card" id="panelSettings"><div class="sectionhead"><h2>Preferencias y privacidad</h2></div><details class="settings-fold"><summary><svg aria-hidden="true"><use href="#sun"/></svg><span><b>Apariencia</b><small>Tema claro u oscuro</small></span></summary><div class="fold-body"><div class="themebuttons"><button data-theme="blue"><svg><use href="#sun"></use></svg> Claro</button><button data-theme="dark"><svg><use href="#moon"></use></svg> Oscuro</button></div></div></details><details class="logo-manager settings-fold" id="logoManager"><summary><svg aria-hidden="true"><use href="#bag"/></svg><span><b>Empresas y logotipos</b><small>Catálogo, búsqueda y personalización</small></span></summary><p>Busca una empresa y agrega su logotipo PNG para utilizarlo sin internet. Los logos externos necesitan conexión.</p><div class="logo-tools"><input aria-label="Buscar empresa" id="logoSearch" placeholder="Buscar por nombre o categoría" type="search"/><button class="chip" id="logoCustom" type="button">Agregar empresa</button><button class="chip auto-logo-button" id="autoLogoSearch" type="button"><svg aria-hidden="true"><use href="#search"/></svg> Buscar logo automáticamente</button></div><p id="logoPageStatus" class="utility-note" role="status"></p><div class="logo-list" id="logoList"></div><button type="button" class="chip" id="logoMore" hidden>Mostrar más empresas</button><input accept="image/png,image/jpeg,image/webp" hidden="" id="logoUpload" type="file"/></details><details class="settings-fold" id="misaldoCloud"><summary><svg aria-hidden="true"><use href="#wallet"/></svg><span><b>Cuenta y sincronización</b><small>Usa MiSaldo en tu PC, teléfono y tablet</small></span></summary><div class="fold-body"><p>Conecta tu cuenta de Google para sincronizar movimientos, cobros, préstamos, agenda y plantas. Puedes seguir usando MiSaldo sin cuenta.</p><p role="status">La sincronización es opcional.</p><div class="backup-actions"><button type="button" class="primary" disabled>Entrar con Google</button><button type="button" class="primary" hidden>Activar sincronización</button><button type="button" class="chip" hidden>Sincronizar ahora</button><button type="button" class="chip" hidden>Cerrar sesión</button></div><small>Cerrar sesión no borra los registros de este navegador. No actives la sincronización en un equipo compartido.</small></div></details><details class="settings-fold"><summary><svg aria-hidden="true"><use href="#wallet"/></svg><span><b>Datos y respaldos</b><small>Exportar, importar y proteger información</small></span></summary><div class="fold-body"><p>Puedes usar una cuenta de Google para sincronizar. Conserva un respaldo aparte antes de borrar datos del navegador.</p><small id="storageStatus" role="status"></small><div class="backup-actions"><button class="chip" id="export">Exportar</button><button class="chip" id="importBackup">Importar</button><button class="chip" id="protectStorage" type="button">Proteger guardado</button></div><input hidden id="backupFile" type="file" accept=".json,application/json"></div></details></div><div class="card quick"><div class="sectionhead"><h2>MiSaldo en tus dispositivos</h2></div><div class="app-shortcuts space-app-actions"><button type="button" class="app-shortcut" id="openShare"><span class="tile"><svg aria-hidden="true"><use href="#shareAppIcon"/></svg></span><span><b>Compartir</b><small>Tarjeta y enlace</small></span></button><button type="button" class="app-shortcut" id="installApp"><span class="tile"><svg aria-hidden="true"><use href="#installAppIcon"/></svg></span><span><b id="installLabel">Instalar</b><small>Acceso directo</small></span></button></div><p id="installHelp" class="install-help" role="status" hidden></p></div><div class="card quick settings-about"><img src="./icon-192.png" alt="" width="42" height="42"><div><b>MiSaldo</b><p>Finanzas personales · Chile</p><small>Los registros permanecen en este dispositivo. No necesitas crear una cuenta.</small></div></div></section>
-<section class="view" id="plantas" hidden><div class="headrow section-intro plant-intro"><div><div class="eyebrow">Mi jardín</div><h1>Mis plantas</h1><p>Cuida tus plantas y registra sus riegos.</p></div><button class="primary" id="plantNew" type="button">+ Planta</button></div><div class="card plant-overview"><div><small><span class="v-state-mark" data-icon-tone="teal" aria-hidden="true"><span class="v-emoji" aria-hidden="true">🌱</span></span>Plantas</small><b id="plantTotal">0</b></div><div><small><span class="v-state-mark" data-icon-tone="warn" aria-hidden="true"><span class="v-emoji" aria-hidden="true">⏳</span></span>Por cuidar hoy</small><b id="plantDue">0</b></div><div><small><span class="v-state-mark" data-icon-tone="good" aria-hidden="true"><span class="v-emoji" aria-hidden="true">💧</span></span>Regadas hoy</small><b id="plantWatered">0</b></div></div><div class="plant-today-guide"><b>Tu rutina de hoy</b><p>Toca la tierra. Si está seca según la ficha de tu planta, riégala; si todavía está húmeda, pulsa «No necesita agua». Mañana tendrás una nueva revisión.</p></div><div class="plant-filters" id="plantFilters"><button class="v-filter" type="button" data-plant-filter="pending" aria-pressed="true"><span class="v-state-mark" data-icon-tone="warn" aria-hidden="true"><span class="v-emoji" aria-hidden="true">⏳</span></span><span class="v-filter-copy">Pendientes</span></button><button class="v-filter" type="button" data-plant-filter="done" aria-pressed="false"><span class="v-state-mark" data-icon-tone="good" aria-hidden="true"><span class="v-emoji" aria-hidden="true">✅</span></span><span class="v-filter-copy">Listas hoy</span></button><button class="v-filter" type="button" data-plant-filter="all" aria-pressed="false"><span class="v-state-mark" data-icon-tone="teal" aria-hidden="true"><span class="v-emoji" aria-hidden="true">🌱</span></span><span class="v-filter-copy">Todas</span></button></div><div id="plantList"></div><details class="card" id="plantPhotoExamples"><summary><span aria-hidden="true">🌱</span><span>Explorar catálogo</span><span id="plantCatalogSize"></span></summary><p class="plant-list-note">Fotos referenciales y cuidados por especie.</p><div class="plant-catalog-tools"><input id="plantCatalogQuery" type="search" placeholder="Ej.: copihue, arándano" aria-label="Buscar en el catálogo de plantas" autocomplete="off"><select id="plantCatalogType" aria-label="Categoría del catálogo"><option value="">Todas</option><option>Aromáticas</option><option>Huerto</option><option>Árboles</option><option>Flores</option><option>Interior</option><option>Suculentas</option></select></div><p class="plant-catalog-result" id="plantCatalogResult" role="status"></p><div class="plant-photo-grid" id="plantPhotoGrid"></div><button class="chip" id="plantCatalogMore" type="button" hidden>Mostrar más plantas</button></details></section><footer class="demo"><time datetime="2026-12-16">Última actualización: 16 de diciembre de 2026</time></footer></main></div></div><div class="nav-more-panel" id="navMorePanel" role="region" aria-label="Más secciones" hidden><div class="nav-more-head"><div><b>Más</b><small>Explora tus herramientas</small></div><button type="button" class="round" id="closeNavMore" aria-label="Cerrar más opciones"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div class="nav-more-grid" id="navMoreGrid"></div></div><nav aria-label="Navegación principal" class="dock" id="dock"></nav><div class="mobile-nav-hint" id="mobileNavHint" hidden aria-hidden="true"></div><dialog id="rentEditor" class="utility-dialog" aria-labelledby="rentEditorTitle"><form id="rentForm"><h2 id="rentEditorTitle"></h2><div id="rentFields"></div><p id="rentError" role="alert" hidden></p><div class="rent-actions"><button class="secondary" type="button" id="rentCancel">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form></dialog>
+<section class="view" id="plantas" hidden><div class="headrow section-intro plant-intro"><div><div class="eyebrow">Mi jardín</div><h1>Mis plantas</h1><p>Cuida tus plantas y registra sus riegos.</p></div><button class="primary" id="plantNew" type="button">+ Planta</button></div><div class="card plant-overview"><div><small><span class="v-state-mark" data-icon-tone="teal" aria-hidden="true"><span class="v-emoji" aria-hidden="true">🌱</span></span>Plantas</small><b id="plantTotal">0</b></div><div><small><span class="v-state-mark" data-icon-tone="warn" aria-hidden="true"><span class="v-emoji" aria-hidden="true">⏳</span></span>Por cuidar hoy</small><b id="plantDue">0</b></div><div><small><span class="v-state-mark" data-icon-tone="good" aria-hidden="true"><span class="v-emoji" aria-hidden="true">💧</span></span>Regadas hoy</small><b id="plantWatered">0</b></div></div><div class="plant-today-guide"><b>Tu rutina de hoy</b><p>Toca la tierra. Si está seca según la ficha de tu planta, riégala; si todavía está húmeda, pulsa «No necesita agua». Mañana tendrás una nueva revisión.</p></div><div class="plant-filters" id="plantFilters"><button class="v-filter" type="button" data-plant-filter="pending" aria-pressed="true"><span class="v-state-mark" data-icon-tone="warn" aria-hidden="true"><span class="v-emoji" aria-hidden="true">⏳</span></span><span class="v-filter-copy">Pendientes</span></button><button class="v-filter" type="button" data-plant-filter="done" aria-pressed="false"><span class="v-state-mark" data-icon-tone="good" aria-hidden="true"><span class="v-emoji" aria-hidden="true">✅</span></span><span class="v-filter-copy">Listas hoy</span></button><button class="v-filter" type="button" data-plant-filter="all" aria-pressed="false"><span class="v-state-mark" data-icon-tone="teal" aria-hidden="true"><span class="v-emoji" aria-hidden="true">🌱</span></span><span class="v-filter-copy">Todas</span></button></div><div id="plantList"></div><details class="card" id="plantPhotoExamples"><summary><span aria-hidden="true">🌱</span><span>Explorar catálogo</span><span id="plantCatalogSize"></span></summary><p class="plant-list-note">Fotos referenciales y cuidados por especie.</p><div class="plant-catalog-tools"><input id="plantCatalogQuery" type="search" placeholder="Ej.: copihue, arándano" aria-label="Buscar en el catálogo de plantas" autocomplete="off"><select id="plantCatalogType" aria-label="Categoría del catálogo"><option value="">Todas</option><option>Aromáticas</option><option>Huerto</option><option>Árboles</option><option>Flores</option><option>Interior</option><option>Suculentas</option></select></div><p class="plant-catalog-result" id="plantCatalogResult" role="status"></p><div class="plant-photo-grid" id="plantPhotoGrid"></div><button class="chip" id="plantCatalogMore" type="button" hidden>Mostrar más plantas</button></details></section><footer class="demo"><time datetime="2026-12-16">Última actualización: 16 de diciembre de 2026</time></footer></main></div></div><div class="nav-more-panel" id="navMorePanel" role="region" aria-label="Más secciones" hidden><div class="nav-more-head"><div><b>Más</b><small>Explora tus herramientas</small></div><button type="button" class="round" id="closeNavMore" aria-label="Cerrar más opciones"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div class="nav-more-grid" id="navMoreGrid"></div></div><nav aria-label="Navegación principal" class="dock" id="dock"></nav><div class="mobile-nav-hint" id="mobileNavHint" hidden aria-hidden="true"></div><dialog id="rentEditor" class="utility-dialog" aria-labelledby="rentEditorTitle"><form id="rentForm"><h2 id="rentEditorTitle"></h2><div id="rentFields"></div><p id="rentError" role="alert" hidden></p><div class="rent-actions rent-form-footer"><button class="secondary rent-control" type="button" id="rentCancel">Cancelar</button><button class="primary rent-control" type="submit">Guardar</button></div></form></dialog>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><symbol id="rentHome" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <dialog id="sideMenu" class="side-menu" aria-labelledby="sideTitle"><div class="side-head"><div><b id="sideTitle">Navegación</b></div><button type="button" class="round" id="sideClose" aria-label="Cerrar menú"><svg><use href="#close"/></svg></button></div><div class="side-group"><div id="sideLinks"></div></div><div class="side-group side-preferences"><h2>Preferencias</h2><button type="button" data-go="configuracion"><svg><use href="#settingsNav"/></svg><span>Configuración y privacidad</span></button><button type="button" id="sideShare"><svg><use href="#shareAppIcon"/></svg><span>Compartir MiSaldo</span></button></div></dialog>
 <dialog id="shareDialog" class="utility-dialog" aria-labelledby="shareTitle"><div class="sectionhead"><h2 id="shareTitle">Compartir MiSaldo</h2><button type="button" class="round" data-close-utility="shareDialog" aria-label="Cerrar"><svg><use href="#close"/></svg></button></div><div class="share-card"><img src="./icon-192.png" width="66" height="66" alt="Logo MiSaldo"><h3>MiSaldo</h3><strong>Tu dinero, en orden.</strong><p>Organiza pagos, cobros y vencimientos en un solo lugar.</p><small>55-49.github.io/misaldo</small></div><div class="share-actions"><button type="button" class="primary" id="nativeShare"><svg><use href="#shareAppIcon"/></svg> Compartir enlace</button><a class="chip share-whatsapp" id="whatsappShare" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" class="chip" id="copyShare">Copiar enlace</button><button type="button" class="chip" id="imageShare" disabled>Compartir tarjeta</button><button type="button" class="chip" id="downloadShare" disabled>Guardar imagen</button></div><p class="utility-note">Solo se comparte la presentación pública de MiSaldo. Tus movimientos y datos personales no se incluyen.</p><p id="shareStatus" role="status" class="utility-note"></p></dialog>
@@ -1517,12 +1547,26 @@ if(current())init();
 (()=>{
 'use strict';
 const by=id=>document.getElementById(id), page=by('arriendos'), dlg=by('rentEditor'), form=by('rentForm'), monthInput=by('rentMonth');
-const KEY='misaldo-arriendos-v1', MAX=999999999, money=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP'});
+const KEY='misaldo-arriendos-v1', MAX=999999999, MAX_PEOPLE=30;
 const serviceLabels={agua:'Agua',luz:'Luz',otros:'Otros gastos'};
 const kinds=['renta',...Object.keys(serviceLabels)];
 const types=['Departamento','Casa','Cabaña','Otro'];
 const text=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>money.format(n);
+const group=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fmt=n=>'$'+group(n);
+const digits=s=>String(s??'').replace(/[^0-9]/g,'');
+const parsePeso=s=>Number(digits(s));
+const pesoInput=(name,value,{needed=false,disabled=false}={})=>'<span class="rent-money-field"><span aria-hidden="true">$</span><input name="'+name+'" type="text" inputmode="numeric" autocomplete="off" data-rent-peso placeholder="0" value="'+(value==null?'':group(value))+'" '+(needed?'required ':'')+(disabled?'disabled aria-describedby="rentLocked"':'')+'></span>';
+const glyph=(tone)=>{
+ const shapes={
+  total:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+  received:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7 5.3-5.4"/>',
+  pending:'<path d="M7 3h10M7 21h10M8 3v3c0 3 4 3 4 6s-4 3-4 6v3m8-18v3c0 3-4 3-4 6s4 3 4 6v3"/>',
+  pay:'<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/>',
+  paid:'<path d="m5 12 4.5 4.5L19 7"/>'
+ };
+ return '<svg aria-hidden="true" viewBox="0 0 24 24">'+shapes[tone]+'</svg>';
+};
 const okMonth=s=>typeof s==='string'&&/^(20|21)\d\d-(0[1-9]|1[0-2])$/.test(s);
 const okDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 const okID=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{6,70}$/.test(s)&&!Object.hasOwn(Object.prototype,s);
@@ -1538,7 +1582,7 @@ const readable=s=>new Date(s+'T12:00:00').toLocaleDateString('es-CL',{day:'numer
 const sum=values=>values.reduce((a,b)=>a+b,0);
 const emptyServices=()=>({agua:0,luz:0,otros:0});
 const kindLabel=k=>k==='renta'?'Arriendo':serviceLabels[k];
-const okPeople=people=>Array.isArray(people)&&people.length>=1&&people.length<=2&&new Set(people.map(p=>p?.id)).size===people.length&&people.every(p=>p&&okID(p.id)&&okText(p.name,80)&&okAmount(p.rent)&&p.rent>0);
+const okPeople=people=>Array.isArray(people)&&people.length>=1&&people.length<=MAX_PEOPLE&&new Set(people.map(p=>p?.id)).size===people.length&&people.every(p=>p&&okID(p.id)&&okText(p.name,80)&&okAmount(p.rent)&&p.rent>0);
 const monthDoc=(p,m)=>({name:p.name,type:p.type,day:p.day,people:p.people.map(t=>({...t})),services:emptyServices(),payments:{}});
 const validate=d=>d&&d.version===1&&Array.isArray(d.properties)&&d.properties.length<=60&&new Set(d.properties.map(p=>p?.id)).size===d.properties.length&&d.properties.every(p=>{
  if(!p||!okID(p.id)||!okText(p.name,80)||!types.includes(p.type)||!Number.isInteger(p.day)||p.day<1||p.day>31||!okMonth(p.start)||!(p.end===null||(okMonth(p.end)&&p.end>=p.start))||!okPeople(p.people)||!p.months||Array.isArray(p.months)||typeof p.months!=='object')return false;
@@ -1576,19 +1620,35 @@ function render(){
  const items=db.properties.map(p=>({p,x:p.months[m]||(activeFor(p,m)?monthDoc(p,m):null)})).filter(r=>r.x);
  const amounts=items.flatMap(({x})=>x.people.flatMap((t,i)=>kinds.map(k=>({n:charge(x,t,i,k),paid:!!x.payments[t.id]?.[k]}))));
  const earned=sum(amounts.filter(r=>r.paid).map(r=>r.n)),total=sum(amounts.map(r=>r.n));
- by('rentTotals').innerHTML=[['Total del mes',total],['Recibido',earned],['Por cobrar',total-earned]].map(([label,value])=>'<div class="rent-stat"><small>'+label+'</small><strong>'+fmt(value)+'</strong></div>').join('');
+ by('rentTotals').innerHTML=[['total','Total del mes',total],['received','Recibido',earned],['pending','Por cobrar',total-earned]].map(([tone,label,value])=>'<div class="rent-stat" data-tone="'+tone+'"><span class="rent-kpi-icon" aria-hidden="true">'+glyph(tone)+'</span><div><small>'+label+'</small><strong>'+fmt(value)+'</strong></div></div>').join('');
  const cards=items.map(({p,x})=>{
   const due=dueDate(m,x.day),rentTotal=sum(x.people.map(t=>t.rent));
   let people=x.people.map((t,i)=>{
    const paid=x.payments[t.id]||{}, lines=kinds.filter(k=>k==='renta'||charge(x,t,i,k)>0);
    const total=sum(lines.map(k=>charge(x,t,i,k))), outstanding=sum(lines.filter(k=>!paid[k]).map(k=>charge(x,t,i,k)));
-   return '<article class="rent-tenant"><div class="rent-person-title"><h3>'+text(t.name)+'</h3><strong>'+fmt(total)+'</strong></div><p class="'+(!outstanding?'rent-paid':(!paid.renta&&due<now()?'rent-overdue':''))+'">'+(!outstanding?'Al día':fmt(outstanding)+' pendiente')+'</p><ul class="rent-lines">'+lines.map(k=>'<li><span>'+kindLabel(k)+' · <strong>'+fmt(charge(x,t,i,k))+'</strong>'+(paid[k]?' <small class="rent-paid">✓ '+readable(paid[k])+'</small>':'')+'</span><button type="button" class="secondary" data-rent-action="pay" data-property="'+p.id+'" data-tenant="'+t.id+'" data-kind="'+k+'" aria-label="'+text((paid[k]?'Desmarcar ':'Marcar recibido: ')+kindLabel(k)+' de '+t.name)+'">'+(paid[k]?'Desmarcar':'Recibido')+'</button></li>').join('')+'</ul></article>';
+   return '<article class="rent-tenant"><div class="rent-person-title"><h3>'+text(t.name)+'</h3><strong>'+fmt(total)+'</strong></div><p class="'+(!outstanding?'rent-paid':(!paid.renta&&due<now()?'rent-overdue':''))+'">'+(!outstanding?'Al día':fmt(outstanding)+' pendiente')+'</p><ul class="rent-lines">'+lines.map(k=>'<li><span>'+kindLabel(k)+' · <strong>'+fmt(charge(x,t,i,k))+'</strong>'+(paid[k]?' <small class="rent-paid">✓ '+readable(paid[k])+'</small>':'')+'</span><button type="button" class="rent-pay" aria-pressed="'+Boolean(paid[k])+'" data-rent-action="pay" data-property="'+p.id+'" data-tenant="'+t.id+'" data-kind="'+k+'" aria-label="'+text((paid[k]?'Desmarcar ':'Marcar recibido: ')+kindLabel(k)+' de '+t.name)+'">'+glyph(paid[k]?'paid':'pay')+'<small>'+(paid[k]?'Recibido':'Marcar')+'</small></button></li>').join('')+'</ul></article>';
   }).join('');
-  return '<article class="card rent-card"><div class="rent-card-title"><div><small>'+x.type+'</small><h2>'+text(x.name)+'</h2><p>Arriendo '+fmt(rentTotal)+' · vence el '+readable(due)+'</p></div><div class="rent-actions"><button type="button" class="secondary" data-rent-action="services" data-property="'+p.id+'">Gastos del mes</button><button type="button" class="secondary" data-rent-action="edit" data-property="'+p.id+'">Editar propiedad</button></div></div><div class="rent-tenant-grid">'+people+'</div>'+(p.end?'<p><small>Finaliza en '+p.end+'. Se conserva el historial.</small></p>':'')+'</article>';
+  return '<article class="card rent-card"><div class="rent-card-title"><div><small>'+x.type+'</small><h2>'+text(x.name)+'</h2><p>Arriendo '+fmt(rentTotal)+' · vence el '+readable(due)+'</p></div><div class="rent-actions"><button type="button" class="secondary rent-control" data-rent-action="services" data-property="'+p.id+'">Gastos del mes</button><button type="button" class="secondary rent-control" data-rent-action="edit" data-property="'+p.id+'">Editar propiedad</button></div></div><div class="rent-tenant-grid">'+people+'</div>'+(p.end?'<p><small>Finaliza en '+p.end+'. Se conserva el historial.</small></p>':'')+'</article>';
  }).join('');
  const other=db.properties.filter(p=>!items.some(q=>q.p.id===p.id));
  const empty=canWrite?'<div class="card rent-card"><h2>'+(!db.properties.length?'Aún no tienes arriendos':'No hay cobros en este mes')+'</h2><p>'+(!db.properties.length?'Agrega una propiedad y asigna el monto que paga cada persona.':'Elige otro mes para ver el detalle.')+'</p></div>':'<div class="card rent-card"><h2>No se pudo leer el almacenamiento de Arriendos</h2><p>No se sobrescribieron tus datos.</p></div>';
  by('rentList').innerHTML=(cards||empty)+(other.length?'<details class="card rent-card"><summary>Propiedades sin cobro este mes ('+other.length+')</summary>'+other.map(p=>'<p>'+text(p.name)+' <button type="button" class="secondary" data-rent-action="edit" data-property="'+p.id+'">Editar</button></p>').join('')+'</details>':'');
+}
+function personField(t){
+ const el=document.createElement('fieldset');el.className='rent-person-form';el.dataset.tenantId=t?.id||'';
+ el.innerHTML='<legend></legend><div class="rent-form-grid"><label>Nombre<input data-rent-name maxlength="80" value="'+text(t?.name||'')+'" required></label><label>Monto mensual '+pesoInput('tenantAmount',t?.rent,{needed:true})+'</label><button class="secondary rent-control rent-remove" type="button" data-rent-remove title="Quitar arrendatario">×</button></div>';
+ return el;
+}
+function refreshTenantFields(){
+ const fields=[...by('rentTenants').children];
+ fields.forEach((row,i)=>{
+  const label='Arrendatario '+(i+1);
+  row.querySelector('legend').textContent=label;
+  const remove=row.querySelector('[data-rent-remove]');
+  remove.hidden=fields.length===1;
+  remove.setAttribute('aria-label','Quitar '+label.toLowerCase());
+ });
+ by('rentAddPerson').disabled=fields.length>=MAX_PEOPLE;
 }
 function openEditor(action,p){
  const m=monthInput.value;
@@ -1596,17 +1656,40 @@ function openEditor(action,p){
  by('rentError').hidden=true;
  by('rentEditorTitle').textContent=action==='services'?'Gastos del mes':p?'Editar propiedad':'Nueva propiedad';
  if(action==='services'){
-  const x=p.months[m]||monthDoc(p,m);
-  by('rentFields').innerHTML='<p>'+text(x.name)+' · '+m+'. Ingresa el total de cada cuenta. MiSaldo lo reparte entre '+x.people.length+' '+(x.people.length===1?'persona':'personas')+'.</p><div class="rent-form-grid">'+Object.entries(serviceLabels).map(([k,label])=>{
-   const locked=x.people.some(t=>x.payments[t.id]?.[k]);
-   return '<label>'+label+' (CLP)<input name="'+k+'" type="number" inputmode="numeric" min="0" max="'+MAX+'" step="1" value="'+x.services[k]+'" '+(locked?'disabled aria-describedby="rentLocked"':'')+'></label>';
-  }).join('')+'</div><p id="rentLocked"><small>Si ya registraste el pago de una cuenta, desmárcalo antes de cambiar su monto.</small></p>';
+  const x=p.months[m]||monthDoc(p,m), people=x.people.length;
+  by('rentFields').innerHTML='<p>'+text(x.name)+' · '+m+'. Ingresa el total de cada cuenta. '+(people===1?'Se asignará al arrendatario.':'Se divide en '+people+' partes iguales.')+'</p><div class="rent-form-grid">'+Object.entries(serviceLabels).map(([k,label])=>{
+   const disabled=x.people.some(t=>x.payments[t.id]?.[k]);
+   return '<label>'+label+' '+pesoInput(k,x.services[k],{disabled})+'</label>';
+  }).join('')+'</div><p id="rentLocked"><small>Para editar una cuenta con pagos registrados, primero desmárcalos.</small></p>';
  }else{
-  const person=(i,required)=>'<fieldset><legend>Persona '+(i+1)+(required?'':' (opcional)')+'</legend><div class="rent-form-grid"><label>Nombre<input name="person'+i+'" maxlength="80" value="'+text(p?.people[i]?.name||'')+'" '+(required?'required':'')+'></label><label>Arriendo mensual (CLP)<input name="rent'+i+'" type="number" inputmode="numeric" min="1" max="'+MAX+'" step="1" value="'+(p?.people[i]?.rent||'')+'" '+(required?'required':'')+'></label></div></fieldset>';
-  by('rentFields').innerHTML='<div class="rent-form-grid"><label>Nombre de la propiedad<input name="name" maxlength="80" required placeholder="Ej. Departamento centro" value="'+text(p?.name||'')+'"></label><label>Tipo<select name="type">'+types.map(t=>'<option '+(p?.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Día de vencimiento<input name="day" type="number" min="1" max="31" step="1" required value="'+(p?.day||5)+'"></label>'+(p?'<label>Último mes de cobro (opcional)<input name="end" type="month" min="'+p.start+'" max="2199-12" value="'+(p.end||'')+'"></label>':'<label>Primer mes de cobro<input name="start" type="month" min="2000-01" max="2199-12" required value="'+(okMonth(m)?m:thisMonth())+'"></label>')+'</div>'+person(0,true)+person(1,false)+(p?'<p><small>Los meses con pagos o gastos conservan sus datos. Los cambios se aplican a los demás meses desde el mes actual.</small></p>':'');
+  by('rentFields').innerHTML='<div class="rent-form-grid"><label>Propiedad<input name="name" maxlength="80" required placeholder="Ej. Departamento centro" value="'+text(p?.name||'')+'"></label><label>Tipo<select name="type">'+types.map(t=>'<option '+(p?.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Día de pago<input name="day" type="number" min="1" max="31" step="1" required value="'+(p?.day||5)+'"></label>'+(p?'<label>Último mes (opcional)<input name="end" type="month" min="'+p.start+'" max="2199-12" value="'+(p.end||'')+'"></label>':'<label>Primer mes de cobro<input name="start" type="month" min="2000-01" max="2199-12" required value="'+(okMonth(m)?m:thisMonth())+'"></label>')+'</div><div id="rentTenants"></div><div><button type="button" class="secondary rent-control" id="rentAddPerson">+ Agregar arrendatario</button></div>'+(p?'<p><small>Los meses con pagos o gastos conservan sus datos.</small></p>':'');
+  for(const t of p?.people||[null])by('rentTenants').append(personField(t));
+  refreshTenantFields();
  }
  dlg.showModal();
+ dlg.scrollTop=0;
 }
+form.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='rentAddPerson'){
+  if(by('rentTenants').children.length>=MAX_PEOPLE)return;
+  const row=personField();by('rentTenants').append(row);refreshTenantFields();
+  row.querySelector('[data-rent-name]').focus();return;
+ }
+ if(b.hasAttribute('data-rent-remove')&&by('rentTenants').children.length>1){b.closest('fieldset').remove();refreshTenantFields();by('rentAddPerson').focus();}
+});
+form.addEventListener('input',e=>{
+ const input=e.target;
+ if(!input.hasAttribute('data-rent-peso')||e.isComposing)return;
+ const s=input.value, left=digits(s.slice(0,input.selectionStart??s.length)).length;
+ const raw=digits(s).replace(/^0+(?=\d)/,'');
+ const value=raw?group(raw):'';
+ if(value===s)return;
+ input.value=value;
+ let i=0,n=0;
+ while(i<value.length&&n<left){if(value[i]!=='.')n++;i++;}
+ input.setSelectionRange(i,i);
+});
 function err(message){const el=by('rentError');el.textContent=message;el.hidden=false;return false;}
 form.addEventListener('submit',e=>{
  e.preventDefault();if(!editing)return;const {action,id,month:m,snapshot:opened}=editing;
@@ -1618,20 +1701,24 @@ form.addEventListener('submit',e=>{
   const x=p.months[m];
   for(const k of Object.keys(serviceLabels)){
    if(!fd.has(k))continue;
-   const n=Number(fd.get(k));if(!okAmount(n))return err('Ingresa montos enteros en pesos chilenos.');
+   const n=parsePeso(fd.get(k));if(!okAmount(n))return err('Ingresa montos enteros en pesos chilenos.');
    if(x.people.some(t=>x.payments[t.id]?.[k]))continue;
    x.services[k]=n;
   }
  }else{
   const name=String(fd.get('name')).trim(),type=fd.get('type'),day=Number(fd.get('day')),start=p?.start||fd.get('start'),end=p?(fd.get('end')||null):null,people=[];
   if(!name||!types.includes(type)||!okMonth(start)||!Number.isInteger(day)||day<1||day>31||(end&&(!okMonth(end)||end<start)))return err('Revisa el nombre, día y meses de la propiedad.');
-  for(let i=0;i<2;i++){
-   const n=String(fd.get('person'+i)||'').trim(),v=Number(fd.get('rent'+i));
-   if(i===1&&!n&&!v)continue;
-   if(!n||!okAmount(v)||v<=0)return err('Ingresa el nombre y un monto mayor que $0 para cada persona.');
-   people.push({id:p?.people[i]?.name===n?p.people[i].id:newId(),name:n,rent:v});
+  const used=new Set();
+  for(const field of by('rentTenants').children){
+   const n=field.querySelector('[data-rent-name]').value.trim(),v=parsePeso(field.querySelector('[data-rent-peso]').value);
+   if(!n||!okAmount(v)||v<=0)return err('Ingresa un nombre y un monto mayor que $0 para cada arrendatario.');
+   const norm=n.toLocaleLowerCase('es-CL').replace(/\s+/g,' ');
+   if(used.has(norm))return err('Usa nombres distintos para identificar cada cobro.');
+   used.add(norm);
+   const prior=p?.people.find(t=>t.id===field.dataset.tenantId);
+   people.push({id:prior?.id||newId(),name:n,rent:v});
   }
-  if(people.length===2&&people[0].name.toLocaleLowerCase('es-CL')===people[1].name.toLocaleLowerCase('es-CL'))return err('Usa nombres distintos para identificar los dos cobros.');
+  if(!okPeople(people))return err('Agrega entre 1 y '+MAX_PEOPLE+' arrendatarios.');
   if(p){
    const current=thisMonth();
    carry(p,monthAfter(current,-1));
