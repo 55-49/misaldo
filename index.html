@@ -969,10 +969,10 @@ html body .topinner>:is(.header-menu,.header-action):not(:hover):not(:focus-visi
     <div class="rent-toolbar"><label for="rentMonth">Mes de cobro</label><div class="rent-actions"><button type="button" class="secondary rent-control rent-month-step" id="rentPrev" aria-label="Mes anterior">‹</button><input type="month" id="rentMonth" min="2000-01" max="2199-12"><button type="button" class="secondary rent-control rent-month-step" id="rentNext" aria-label="Mes siguiente">›</button><button type="button" class="secondary rent-control" id="rentCurrent">Este mes</button></div></div>
   </header>
   <div id="rentTotals" class="rent-stats" aria-label="Resumen del mes"></div>
-  <div id="rentList"></div>
-  <details class="rent-backup"><summary>Respaldo de Arriendos</summary><p>Los datos se guardan en este navegador. Exporta un respaldo para trasladarlos a otro dispositivo.</p><div class="rent-actions"><button type="button" class="secondary rent-control" id="rentExport">Exportar arriendos</button><button type="button" class="secondary rent-control" id="rentImport">Importar arriendos</button><input type="file" accept=".json,application/json" id="rentFile" hidden></div></details>
+  <div id="rentList"></div><p id="rentCloudStatus" class="small" role="status">Nube: activa la sincronización en Configuración.</p>
+  <details class="rent-backup"><summary>Respaldo de Arriendos</summary><p>Puedes exportar una copia local, incluso si usas la sincronización en la nube.</p><div class="rent-actions"><button type="button" class="secondary rent-control" id="rentExport">Exportar arriendos</button><button type="button" class="secondary rent-control" id="rentImport">Importar arriendos</button><input type="file" accept=".json,application/json" id="rentFile" hidden></div></details>
 </section>
-<section class="view" hidden id="configuracion"><div class="headrow section-intro"><svg class="section-art" aria-hidden="true" viewBox="0 0 120 90"><circle cx="67" cy="45" r="39" fill="currentColor" opacity=".10"/><circle cx="67" cy="45" r="31" fill="var(--white)" stroke="currentColor" stroke-opacity=".25"/><g transform="translate(43 21) scale(2)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#settingsNav" width="24" height="24"/></g></svg><div><div class="eyebrow">Personaliza MiSaldo</div><h1>Configuración</h1><p>Apariencia, privacidad y aplicación.</p></div></div><div class="card quick settings-card" id="panelSettings"><div class="sectionhead"><h2>Preferencias y privacidad</h2></div><details class="settings-fold"><summary><svg aria-hidden="true"><use href="#sun"/></svg><span><b>Apariencia</b><small>Tema claro u oscuro</small></span></summary><div class="fold-body"><div class="themebuttons"><button data-theme="blue"><svg><use href="#sun"></use></svg> Claro</button><button data-theme="dark"><svg><use href="#moon"></use></svg> Oscuro</button></div></div></details><details class="logo-manager settings-fold" id="logoManager"><summary><svg aria-hidden="true"><use href="#bag"/></svg><span><b>Empresas y logotipos</b><small>Catálogo, búsqueda y personalización</small></span></summary><p>Busca una empresa y agrega su logotipo PNG para utilizarlo sin internet. Los logos externos necesitan conexión.</p><div class="logo-tools"><input aria-label="Buscar empresa" id="logoSearch" placeholder="Buscar por nombre o categoría" type="search"/><button class="chip" id="logoCustom" type="button">Agregar empresa</button><button class="chip auto-logo-button" id="autoLogoSearch" type="button"><svg aria-hidden="true"><use href="#search"/></svg> Buscar logo automáticamente</button></div><p id="logoPageStatus" class="utility-note" role="status"></p><div class="logo-list" id="logoList"></div><button type="button" class="chip" id="logoMore" hidden>Mostrar más empresas</button><input accept="image/png,image/jpeg,image/webp" hidden="" id="logoUpload" type="file"/></details><details class="settings-fold" id="misaldoCloud"><summary><svg aria-hidden="true"><use href="#wallet"/></svg><span><b>Cuenta y sincronización</b><small>Usa MiSaldo en tu PC, teléfono y tablet</small></span></summary><div class="fold-body"><p>Conecta tu cuenta de Google para sincronizar movimientos, cobros, préstamos, agenda y plantas. Puedes seguir usando MiSaldo sin cuenta.</p><p role="status">La sincronización es opcional.</p><div class="backup-actions"><button type="button" class="primary" disabled>Entrar con Google</button><button type="button" class="primary" hidden>Activar sincronización</button><button type="button" class="chip" hidden>Sincronizar ahora</button><button type="button" class="chip" hidden>Cerrar sesión</button></div><small>Cerrar sesión no borra los registros de este navegador. No actives la sincronización en un equipo compartido.</small></div></details><details class="settings-fold"><summary><svg aria-hidden="true"><use href="#wallet"/></svg><span><b>Datos y respaldos</b><small>Exportar, importar y proteger información</small></span></summary><div class="fold-body"><p>Puedes usar una cuenta de Google para sincronizar. Conserva un respaldo aparte antes de borrar datos del navegador.</p><small id="storageStatus" role="status"></small><div class="backup-actions"><button class="chip" id="export">Exportar</button><button class="chip" id="importBackup">Importar</button><button class="chip" id="protectStorage" type="button">Proteger guardado</button></div><input hidden id="backupFile" type="file" accept=".json,application/json"></div></details></div><div class="card quick"><div class="sectionhead"><h2>MiSaldo en tus dispositivos</h2></div><div class="app-shortcuts space-app-actions"><button type="button" class="app-shortcut" id="openShare"><span class="tile"><svg aria-hidden="true"><use href="#shareAppIcon"/></svg></span><span><b>Compartir</b><small>Tarjeta y enlace</small></span></button><button type="button" class="app-shortcut" id="installApp"><span class="tile"><svg aria-hidden="true"><use href="#installAppIcon"/></svg></span><span><b id="installLabel">Instalar</b><small>Acceso directo</small></span></button></div><p id="installHelp" class="install-help" role="status" hidden></p></div><div class="card quick settings-about"><img src="./icon-192.png" alt="" width="42" height="42"><div><b>MiSaldo</b><p>Finanzas personales · Chile</p><small>Los registros permanecen en este dispositivo. No necesitas crear una cuenta.</small></div></div></section>
+<section class="view" hidden id="configuracion"><div class="headrow section-intro"><svg class="section-art" aria-hidden="true" viewBox="0 0 120 90"><circle cx="67" cy="45" r="39" fill="currentColor" opacity=".10"/><circle cx="67" cy="45" r="31" fill="var(--white)" stroke="currentColor" stroke-opacity=".25"/><g transform="translate(43 21) scale(2)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#settingsNav" width="24" height="24"/></g></svg><div><div class="eyebrow">Personaliza MiSaldo</div><h1>Configuración</h1><p>Apariencia, privacidad y aplicación.</p></div></div><div class="card quick settings-card" id="panelSettings"><div class="sectionhead"><h2>Preferencias y privacidad</h2></div><details class="settings-fold"><summary><svg aria-hidden="true"><use href="#sun"/></svg><span><b>Apariencia</b><small>Tema claro u oscuro</small></span></summary><div class="fold-body"><div class="themebuttons"><button data-theme="blue"><svg><use href="#sun"></use></svg> Claro</button><button data-theme="dark"><svg><use href="#moon"></use></svg> Oscuro</button></div></div></details><details class="logo-manager settings-fold" id="logoManager"><summary><svg aria-hidden="true"><use href="#bag"/></svg><span><b>Empresas y logotipos</b><small>Catálogo, búsqueda y personalización</small></span></summary><p>Busca una empresa y agrega su logotipo PNG para utilizarlo sin internet. Los logos externos necesitan conexión.</p><div class="logo-tools"><input aria-label="Buscar empresa" id="logoSearch" placeholder="Buscar por nombre o categoría" type="search"/><button class="chip" id="logoCustom" type="button">Agregar empresa</button><button class="chip auto-logo-button" id="autoLogoSearch" type="button"><svg aria-hidden="true"><use href="#search"/></svg> Buscar logo automáticamente</button></div><p id="logoPageStatus" class="utility-note" role="status"></p><div class="logo-list" id="logoList"></div><button type="button" class="chip" id="logoMore" hidden>Mostrar más empresas</button><input accept="image/png,image/jpeg,image/webp" hidden="" id="logoUpload" type="file"/></details><details class="settings-fold" id="misaldoCloud"><summary><svg aria-hidden="true"><use href="#wallet"/></svg><span><b>Cuenta y sincronización</b><small>Usa MiSaldo en tu PC, teléfono y tablet</small></span></summary><div class="fold-body"><p>Sincroniza movimientos, cobros, préstamos, recordatorios, cumpleaños, eventos, plantas y arriendos. Los datos temporales de Dividir cuenta y las preferencias de visualización y logos se quedan en este navegador.</p><p role="status">La sincronización es opcional.</p><p data-rent-cloud role="status">Arriendos: activa la sincronización si quieres usarlos en otro dispositivo.</p><div class="backup-actions"><button type="button" class="primary" disabled>Entrar con Google</button><button type="button" class="primary" hidden>Activar sincronización</button><button type="button" class="chip" hidden>Sincronizar ahora</button><button type="button" class="chip" hidden>Cerrar sesión</button></div><small>Cerrar sesión no borra los registros de este navegador. No actives la sincronización en un equipo compartido.</small></div></details><details class="settings-fold"><summary><svg aria-hidden="true"><use href="#wallet"/></svg><span><b>Datos y respaldos</b><small>Exportar, importar y proteger información</small></span></summary><div class="fold-body"><p>Puedes usar una cuenta de Google para sincronizar. Conserva un respaldo aparte antes de borrar datos del navegador.</p><small id="storageStatus" role="status"></small><div class="backup-actions"><button class="chip" id="export">Exportar</button><button class="chip" id="importBackup">Importar</button><button class="chip" id="protectStorage" type="button">Proteger guardado</button></div><input hidden id="backupFile" type="file" accept=".json,application/json"></div></details></div><div class="card quick"><div class="sectionhead"><h2>MiSaldo en tus dispositivos</h2></div><div class="app-shortcuts space-app-actions"><button type="button" class="app-shortcut" id="openShare"><span class="tile"><svg aria-hidden="true"><use href="#shareAppIcon"/></svg></span><span><b>Compartir</b><small>Tarjeta y enlace</small></span></button><button type="button" class="app-shortcut" id="installApp"><span class="tile"><svg aria-hidden="true"><use href="#installAppIcon"/></svg></span><span><b id="installLabel">Instalar</b><small>Acceso directo</small></span></button></div><p id="installHelp" class="install-help" role="status" hidden></p></div><div class="card quick settings-about"><img src="./icon-192.png" alt="" width="42" height="42"><div><b>MiSaldo</b><p>Finanzas personales · Chile</p><small>Los registros permanecen en este dispositivo. No necesitas crear una cuenta.</small></div></div></section>
 <section class="view" id="plantas" hidden><div class="headrow section-intro plant-intro"><div><div class="eyebrow">Mi jardín</div><h1>Mis plantas</h1><p>Cuida tus plantas y registra sus riegos.</p></div><button class="primary" id="plantNew" type="button">+ Planta</button></div><div class="card plant-overview"><div><small><span class="v-state-mark" data-icon-tone="teal" aria-hidden="true"><span class="v-emoji" aria-hidden="true">🌱</span></span>Plantas</small><b id="plantTotal">0</b></div><div><small><span class="v-state-mark" data-icon-tone="warn" aria-hidden="true"><span class="v-emoji" aria-hidden="true">⏳</span></span>Por cuidar hoy</small><b id="plantDue">0</b></div><div><small><span class="v-state-mark" data-icon-tone="good" aria-hidden="true"><span class="v-emoji" aria-hidden="true">💧</span></span>Regadas hoy</small><b id="plantWatered">0</b></div></div><div class="plant-today-guide"><b>Tu rutina de hoy</b><p>Toca la tierra. Si está seca según la ficha de tu planta, riégala; si todavía está húmeda, pulsa «No necesita agua». Mañana tendrás una nueva revisión.</p></div><div class="plant-filters" id="plantFilters"><button class="v-filter" type="button" data-plant-filter="pending" aria-pressed="true"><span class="v-state-mark" data-icon-tone="warn" aria-hidden="true"><span class="v-emoji" aria-hidden="true">⏳</span></span><span class="v-filter-copy">Pendientes</span></button><button class="v-filter" type="button" data-plant-filter="done" aria-pressed="false"><span class="v-state-mark" data-icon-tone="good" aria-hidden="true"><span class="v-emoji" aria-hidden="true">✅</span></span><span class="v-filter-copy">Listas hoy</span></button><button class="v-filter" type="button" data-plant-filter="all" aria-pressed="false"><span class="v-state-mark" data-icon-tone="teal" aria-hidden="true"><span class="v-emoji" aria-hidden="true">🌱</span></span><span class="v-filter-copy">Todas</span></button></div><div id="plantList"></div><details class="card" id="plantPhotoExamples"><summary><span aria-hidden="true">🌱</span><span>Explorar catálogo</span><span id="plantCatalogSize"></span></summary><p class="plant-list-note">Fotos referenciales y cuidados por especie.</p><div class="plant-catalog-tools"><input id="plantCatalogQuery" type="search" placeholder="Ej.: copihue, arándano" aria-label="Buscar en el catálogo de plantas" autocomplete="off"><select id="plantCatalogType" aria-label="Categoría del catálogo"><option value="">Todas</option><option>Aromáticas</option><option>Huerto</option><option>Árboles</option><option>Flores</option><option>Interior</option><option>Suculentas</option></select></div><p class="plant-catalog-result" id="plantCatalogResult" role="status"></p><div class="plant-photo-grid" id="plantPhotoGrid"></div><button class="chip" id="plantCatalogMore" type="button" hidden>Mostrar más plantas</button></details></section><footer class="demo"><time datetime="2026-12-16">Última actualización: 16 de diciembre de 2026</time></footer></main></div></div><div class="nav-more-panel" id="navMorePanel" role="region" aria-label="Más secciones" hidden><div class="nav-more-head"><div><b>Más</b><small>Explora tus herramientas</small></div><button type="button" class="round" id="closeNavMore" aria-label="Cerrar más opciones"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div class="nav-more-grid" id="navMoreGrid"></div></div><nav aria-label="Navegación principal" class="dock" id="dock"></nav><div class="mobile-nav-hint" id="mobileNavHint" hidden aria-hidden="true"></div><dialog id="rentEditor" class="utility-dialog" aria-labelledby="rentEditorTitle"><form id="rentForm"><h2 id="rentEditorTitle"></h2><div id="rentFields"></div><p id="rentError" role="alert" hidden></p><div class="rent-actions rent-form-footer"><button class="secondary rent-control" type="button" id="rentCancel">Cancelar</button><button class="primary rent-control" type="submit">Guardar</button></div></form></dialog>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><symbol id="rentHome" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <dialog id="sideMenu" class="side-menu" aria-labelledby="sideTitle"><div class="side-head"><div><b id="sideTitle">Navegación</b></div><button type="button" class="round" id="sideClose" aria-label="Cerrar menú"><svg><use href="#close"/></svg></button></div><div class="side-group"><div id="sideLinks"></div></div><div class="side-group side-preferences"><h2>Preferencias</h2><button type="button" data-go="configuracion"><svg><use href="#settingsNav"/></svg><span>Configuración y privacidad</span></button><button type="button" id="sideShare"><svg><use href="#shareAppIcon"/></svg><span>Compartir MiSaldo</span></button></div></dialog>
@@ -1438,8 +1438,8 @@ const active=()=>!!user&&verified&&current()?.uid===user.uid;
 function buttons(){
  login.hidden=!!user; login.disabled=!auth||running;
  enable.hidden=!verified||active(); enable.disabled=running;
- logout.hidden=!user; logout.disabled=running;
- syncButton.hidden=!active(); syncButton.disabled=running;
+ logout.hidden=!user; logout.disabled=running||rentRunning;
+ syncButton.hidden=!active(); syncButton.disabled=running||rentRunning;
 }
 function error(e){
  if(e.code==='permission-denied')return 'Esta cuenta no tiene acceso a los datos privados de MiSaldo.';
@@ -1451,7 +1451,8 @@ function error(e){
  if(e.message==='quota')return 'No hay espacio suficiente para guardar la copia local. No borres datos sin exportarlos primero.';
  return 'No se pudo completar la conexión. Los registros locales se conservan.';
 }
-function schedule(delay=1250){clearTimeout(timer);if(!pause)timer=setTimeout(()=>{if(active()&&!document.hidden&&!editorOpen())sync();},delay);}
+function runSync(){if(!pause)sync();if(!rentPause)syncRentals();}
+function schedule(delay=1250){clearTimeout(timer);timer=setTimeout(()=>{if(active()&&!document.hidden&&!editorOpen())runSync();},delay);}
 async function init(){
  if(started)return started;
  started=(async()=>{
@@ -1459,14 +1460,14 @@ async function init(){
   const [a,b,c]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-firestore.js')]);
   const app=a.initializeApp(config); authApi=b; fs=c; db=c.getFirestore(app); auth=b.getAuth(app);
   b.onAuthStateChanged(auth,async value=>{
-   user=value; verified=false; pause=false; buttons();
-   if(!value){say('La sincronización está pausada mientras no inicies sesión.');return}
+   user=value; verified=false; pause=false; rentPause=false; buttons();
+   if(!value){say('La sincronización está pausada mientras no inicies sesión.');rentLabel('sin sesión; copia local disponible.');return}
    say('Verificando acceso a la base privada…');
    try{
     await fs.getDocFromServer(ref(value.uid,'records'));
     if(user!==value)return;
     verified=true; buttons();
-    if(active())schedule(0);else say('Sesión verificada. Activa la sincronización para combinar tus registros locales con los de la nube.');
+    if(active())schedule(0);else {rentLabel('activa la sincronización en este dispositivo.');say('Sesión verificada. Activa la sincronización para combinar tus registros locales con los de la nube.');}
    }catch(e){if(user===value)say(error(e))}
   });
  })().catch(()=>{started=null;say('No se pudo cargar Google. Cierra y vuelve a abrir esta sección con conexión.');});
@@ -1529,18 +1530,130 @@ enable.onclick=async()=>{
  let sizes;
  try{sizes=keys.map(k=>{const r=rows(raw(k));serialize(r);return r.length});}
  catch{say('Hay registros locales que no se pudieron leer. No se subió nada.');return;}
- if(confirm('¿Activar la sincronización en este dispositivo? Se combinarán con la nube '+sizes[0]+' registros, '+sizes[1]+' eventos y '+sizes[2]+' plantas locales. No se borrarán tus registros al activar.'))await sync(true);
+ if(confirm('¿Activar la sincronización en este dispositivo? Se combinarán con la nube '+sizes[0]+' registros, '+sizes[1]+' eventos y '+sizes[2]+' plantas locales. Arriendos se sincroniza por separado con esta cuenta. No se borrarán tus registros al activar.')){await sync(true);await syncRentals();}
 };
-syncButton.onclick=()=>{pause=false;sync()};
+syncButton.onclick=()=>{pause=false;rentPause=false;runSync()};
 logout.onclick=async()=>{try{await authApi.signOut(auth);say('Sesión cerrada. Los datos locales permanecen en este navegador.');}catch(e){say(error(e))}};
 panel.addEventListener('toggle',()=>{if(panel.open)init()});
 window.addEventListener('misaldo:localchange',()=>{if(active())schedule()});
 window.addEventListener('online',()=>{if(active())schedule(0);else if(auth?.currentUser&&!verified){say('Vuelve a iniciar sesión para comprobar el acceso.');}});
-window.addEventListener('offline',()=>{if(active())say('Sin conexión. Los cambios se guardan en este dispositivo.')});
+window.addEventListener('offline',()=>{if(active()){say('Sin conexión. Los cambios se guardan en este dispositivo.');rentLabel('sin conexión; guardado local.');}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active())schedule(0)});
 window.addEventListener('focus',()=>{if(active())schedule()});
 document.addEventListener('close',()=>{if(active())schedule()},true);
 setInterval(()=>{if(active()&&!document.hidden&&!editorOpen())schedule(0)},60000);
+const rentStorage='misaldo-arriendos-v1', rentStateKey='misaldo-cloud-arriendos-v1';
+let rentRunning=false, rentPause=false;
+const rentLabel=text=>{
+ panel.querySelector('[data-rent-cloud]').textContent='Arriendos: '+text;
+ const label=document.getElementById('rentCloudStatus');
+ if(label)label.textContent='Nube: '+text;
+};
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const same=(a,b)=>a===b||stable(a)===stable(b);
+function mergeRentTree(base,here,there){
+ if(same(here,there))return here;
+ if(same(here,base))return there;
+ if(same(there,base))return here;
+ if((base===undefined||plain(base))&&plain(here)&&plain(there)){
+  const out=Object.create(null);
+  for(const k of new Set([...Object.keys(base||{}),...Object.keys(here),...Object.keys(there)])){
+   const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
+   const value=mergeRentTree(get(base,k),get(here,k),get(there,k));
+   if(value!==undefined)out[k]=value;
+  }
+  return out;
+ }
+ throw Error('conflict');
+}
+function rentRead(value){
+ const data=value===null?{version:1,properties:[]}:JSON.parse(value);
+ if(!window.misaldoValidRentals?.(data))throw Error('rent-format');
+ serialize(data.properties);
+ return data.properties;
+}
+function rentCharge(month,person,kind){
+ const i=month.people.findIndex(t=>t.id===person);
+ if(i<0)return null;
+ if(kind==='renta')return month.people[i].rent;
+ const total=month.services[kind], count=month.people.length;
+ return Math.floor(total/count)+(i<total%count?1:0);
+}
+function rentMerge(base,local,remote){
+ const a=index(base),b=index(local),c=index(remote),out=[];
+ for(const id of new Set([...c.keys(),...b.keys(),...a.keys()])){
+  const prior=a.get(id),here=b.get(id),there=c.get(id);
+  const row=mergeRentTree(prior,here,there);
+  if(!row)continue;
+  // Payment and charge must agree even when different devices edit separate fields.
+  for(const [period,month] of Object.entries(row.months)){
+   for(const [tenant,payments] of Object.entries(month.payments)){
+    for(const [kind,date] of Object.entries(payments)){
+     const finalCharge=rentCharge(month,tenant,kind);
+     if(finalCharge==null||finalCharge<=0)throw Error('conflict');
+     for(const side of [here,there]){
+      const source=side?.months?.[period];
+      if(source?.payments?.[tenant]?.[kind]===date&&rentCharge(source,tenant,kind)!==finalCharge)throw Error('conflict');
+     }
+    }
+   }
+  }
+  out.push(row);
+ }
+ if(!window.misaldoValidRentals?.({version:1,properties:out}))throw Error('conflict');
+ serialize(out);
+ return out;
+}
+async function syncRentals(){
+ if(rentRunning||rentPause||!active()||!navigator.onLine||editorOpen())return;
+ const uid=user.uid;
+ const stillActive=()=>user?.uid===uid&&active();
+ rentRunning=true;buttons();rentLabel('sincronizando…');
+ try{
+  if(!navigator.locks)throw Error('busy');
+  await navigator.locks.request('misaldo-cloud-rentals-sync',async()=>{
+   if(!stillActive()||editorOpen())throw Error('busy');
+   const before=localStorage.getItem(rentStorage),savedState=localStorage.getItem(rentStateKey);
+   const state=savedState===null?null:JSON.parse(savedState);
+   if(state&&(state.uid!==uid||!Array.isArray(state.base)))throw Error('rent-device');
+   const local=rentRead(before),base=state?.base||[];
+   if(state&&!window.misaldoValidRentals({version:1,properties:base}))throw Error('rent-format');
+   if(!state&&before!==null&&!localStorage.getItem(rentStateKey+'-backup')){
+    try{localStorage.setItem(rentStateKey+'-backup',before)}catch{throw Error('quota');}
+   }
+   const target=ref(uid,'rentals');
+   const unchanged=()=>stillActive()&&!editorOpen()&&localStorage.getItem(rentStorage)===before&&localStorage.getItem(rentStateKey)===savedState;
+   const merged=await fs.runTransaction(db,async tx=>{
+    const snap=await tx.get(target);
+    if(!unchanged())throw Error('busy');
+    const remote=snap.exists()?rentRead(snap.data().payload):[];
+    if(!snap.exists()&&base.length)throw Error('conflict');
+    const result=rentMerge(before===null?[]:base,local,remote);
+    if(!same(result,remote))tx.set(target,{payload:JSON.stringify({version:1,properties:result}),stamp:fs.serverTimestamp()});
+    return result;
+   });
+   if(!unchanged())throw Error('busy');
+   try{
+    if(!same(merged,local))localStorage.setItem(rentStorage,JSON.stringify({version:1,properties:merged}));
+    const next=JSON.stringify({uid,base:merged});
+    if(next!==savedState)localStorage.setItem(rentStateKey,next);
+   }catch{
+    try{if(before===null)localStorage.removeItem(rentStorage);else localStorage.setItem(rentStorage,before)}catch{}
+    throw Error('quota');
+   }
+   window.dispatchEvent(new Event('misaldo:rentcloud'));
+   rentLabel('al día.');
+  });
+ }catch(e){
+  rentPause=e.code==='permission-denied'||['conflict','quota','rent-device','rent-format'].includes(e.message);
+  if(e.code==='permission-denied')rentLabel('Firebase no autorizó este grupo. Se conservó la copia local.');
+  else if(e.message==='rent-format')rentLabel('no se pudo leer una copia. No se sobrescribieron datos.');
+  else if(e.message==='rent-device')rentLabel('este navegador está vinculado a otra cuenta. No se combinaron datos.');
+  else if(e.message==='conflict')rentLabel('hay cambios incompatibles en un mismo cobro. Se conservaron las copias.');
+  else if(e.message==='busy')rentLabel('cambios pendientes. Se reintentará al cerrar la ficha.');
+  else rentLabel(error(e));
+ }finally{rentRunning=false;buttons();}
+}
 if(current())init();
 
 </script><script id="rentModule">
@@ -1602,7 +1715,7 @@ function save(d){
  try{
   if(localStorage.getItem(KEY)!==snapshot){load();render();notify('Hay cambios en otra pestaña. Vuelve a abrir la ficha.');dlg.close();return false}
   if(!validate(d))throw Error('Datos inválidos');
-  const raw=JSON.stringify(d);localStorage.setItem(KEY,raw);snapshot=raw;db=d;return true;
+  const raw=JSON.stringify(d);localStorage.setItem(KEY,raw);snapshot=raw;db=d;window.dispatchEvent(new Event('misaldo:localchange'));return true;
  }catch{notify('No se pudo guardar. Los datos anteriores se conservan.');return false}
 }
 const draft=()=>JSON.parse(JSON.stringify(db));
@@ -1778,6 +1891,8 @@ by('rentFile').onchange=async e=>{
 };
 load();
 window.renderRentals=render;
+window.misaldoValidRentals=validate;
+window.addEventListener('misaldo:rentcloud',()=>{load();render();});
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){load();render();}});
 render();
 })();
